@@ -1,0 +1,282 @@
+{
+  "model_id": "reviewtrust-tfidf-logreg-v1.0.0",
+  "model_version": "1.0.0-phase1-baseline",
+  "algorithm": "LogisticRegression (scikit-learn Pipeline with TF-IDF)",
+  "random_seed": 42,
+  "positive_class": {
+    "label": 1,
+    "name": "deceptive"
+  },
+  "label_mapping": {
+    "0": "truthful",
+    "1": "deceptive"
+  },
+  "is_probability_calibrated": false,
+  "calibration_note": "Outputs raw LogisticRegression predict_proba scores. Not calibrated on a separate calibration fold and not a verified trustworthiness score.",
+  "selected_candidate": "word_1_2_char_3_5_c1",
+  "training_configuration": {
+    "solver": "lbfgs",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 2000
+  },
+  "feature_configuration": {
+    "use_char_ngrams": true,
+    "word_ngram_range": [
+      1,
+      2
+    ],
+    "char_ngram_range": [
+      3,
+      5
+    ],
+    "lowercase": true,
+    "sublinear_tf": true,
+    "min_df": 2,
+    "max_df": 0.95,
+    "max_features": 20000,
+    "char_max_features": 20000,
+    "stop_words": null
+  },
+  "fitted_vocabulary_size": 40000,
+  "training_samples": 1118,
+  "validation_samples": 240,
+  "selected_validation_metrics": {
+    "accuracy": 0.8917,
+    "precision": 0.8852,
+    "recall": 0.9,
+    "f1": 0.8926,
+    "macro_f1": 0.8917,
+    "weighted_f1": 0.8917,
+    "roc_auc": 0.9641,
+    "pr_auc": 0.9701
+  },
+  "candidate_comparison": [
+    {
+      "name": "word_1_2_max10k_c1",
+      "c_value": 1.0,
+      "class_weight": "balanced",
+      "feature_config": {
+        "use_char_ngrams": false,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "char_ngram_range": [
+          3,
+          5
+        ],
+        "lowercase": true,
+        "sublinear_tf": true,
+        "min_df": 2,
+        "max_df": 0.95,
+        "max_features": 10000,
+        "char_max_features": 20000,
+        "stop_words": null
+      },
+      "train_group_cv_macro_f1": 0.8684,
+      "val_metrics": {
+        "accuracy": 0.8792,
+        "precision": 0.8957,
+        "recall": 0.8583,
+        "f1": 0.8766,
+        "macro_f1": 0.8791,
+        "weighted_f1": 0.8791,
+        "roc_auc": 0.946,
+        "pr_auc": 0.9513
+      }
+    },
+    {
+      "name": "word_1_2_max20k_c1",
+      "c_value": 1.0,
+      "class_weight": "balanced",
+      "feature_config": {
+        "use_char_ngrams": false,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "char_ngram_range": [
+          3,
+          5
+        ],
+        "lowercase": true,
+        "sublinear_tf": true,
+        "min_df": 2,
+        "max_df": 0.95,
+        "max_features": 20000,
+        "char_max_features": 20000,
+        "stop_words": null
+      },
+      "train_group_cv_macro_f1": 0.8671,
+      "val_metrics": {
+        "accuracy": 0.8792,
+        "precision": 0.8957,
+        "recall": 0.8583,
+        "f1": 0.8766,
+        "macro_f1": 0.8791,
+        "weighted_f1": 0.8791,
+        "roc_auc": 0.9477,
+        "pr_auc": 0.9532
+      }
+    },
+    {
+      "name": "word_1_2_max20k_c2",
+      "c_value": 2.0,
+      "class_weight": "balanced",
+      "feature_config": {
+        "use_char_ngrams": false,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "char_ngram_range": [
+          3,
+          5
+        ],
+        "lowercase": true,
+        "sublinear_tf": true,
+        "min_df": 2,
+        "max_df": 0.95,
+        "max_features": 20000,
+        "char_max_features": 20000,
+        "stop_words": null
+      },
+      "train_group_cv_macro_f1": 0.873,
+      "val_metrics": {
+        "accuracy": 0.8792,
+        "precision": 0.8957,
+        "recall": 0.8583,
+        "f1": 0.8766,
+        "macro_f1": 0.8791,
+        "weighted_f1": 0.8791,
+        "roc_auc": 0.9521,
+        "pr_auc": 0.9572
+      }
+    },
+    {
+      "name": "word_1_2_min3_c05",
+      "c_value": 0.5,
+      "class_weight": "balanced",
+      "feature_config": {
+        "use_char_ngrams": false,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "char_ngram_range": [
+          3,
+          5
+        ],
+        "lowercase": true,
+        "sublinear_tf": true,
+        "min_df": 3,
+        "max_df": 0.95,
+        "max_features": 20000,
+        "char_max_features": 20000,
+        "stop_words": null
+      },
+      "train_group_cv_macro_f1": 0.8579,
+      "val_metrics": {
+        "accuracy": 0.8667,
+        "precision": 0.8793,
+        "recall": 0.85,
+        "f1": 0.8644,
+        "macro_f1": 0.8666,
+        "weighted_f1": 0.8666,
+        "roc_auc": 0.9435,
+        "pr_auc": 0.9487
+      }
+    },
+    {
+      "name": "word_1_2_char_3_5_c1",
+      "c_value": 1.0,
+      "class_weight": "balanced",
+      "feature_config": {
+        "use_char_ngrams": true,
+        "word_ngram_range": [
+          1,
+          2
+        ],
+        "char_ngram_range": [
+          3,
+          5
+        ],
+        "lowercase": true,
+        "sublinear_tf": true,
+        "min_df": 2,
+        "max_df": 0.95,
+        "max_features": 20000,
+        "char_max_features": 20000,
+        "stop_words": null
+      },
+      "train_group_cv_macro_f1": 0.8789,
+      "val_metrics": {
+        "accuracy": 0.8917,
+        "precision": 0.8852,
+        "recall": 0.9,
+        "f1": 0.8926,
+        "macro_f1": 0.8917,
+        "weighted_f1": 0.8917,
+        "roc_auc": 0.9641,
+        "pr_auc": 0.9701
+      }
+    }
+  ],
+  "dataset_info": {
+    "dataset_name": "Ott Deceptive Opinion Spam Corpus v1.4",
+    "source_url": "https://myleott.com/op_spam_v1.4.zip",
+    "license": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported (CC BY-NC-SA 3.0)",
+    "archive_sha256": "e3a61b3709ccaca842aeec7f525e273988cf3b1bab35151712cf89759a6724fa",
+    "archive_size_bytes": 1172634,
+    "total_records": 1600,
+    "columns": [
+      "review_id",
+      "review_text",
+      "label",
+      "label_name",
+      "polarity",
+      "hotel_id",
+      "original_fold",
+      "source_platform",
+      "source_dir",
+      "source_path"
+    ],
+    "class_distribution": {
+      "deceptive": 800,
+      "truthful": 800
+    },
+    "polarity_distribution": {
+      "negative": 800,
+      "positive": 800
+    },
+    "unique_hotels": 20,
+    "has_reviewer_id": false,
+    "has_timestamp": false,
+    "has_product_or_hotel_id": true,
+    "primary_dataset_fallback_reason": "Stony Brook ODDS YelpChi/YelpNYC endpoint returned HTTP 403 Forbidden (Cloudflare error 1034) and requires direct author email authorization; third-party GitHub preprocessed mirrors strip punctuation and stopwords."
+  },
+  "split_info": {
+    "split_strategy": "grouped_by_hotel_id",
+    "counts": {
+      "train": 1118,
+      "val": 240,
+      "test": 238,
+      "total": 1596
+    },
+    "class_distributions": {
+      "train": {
+        "deceptive": 560,
+        "truthful": 558
+      },
+      "val": {
+        "deceptive": 120,
+        "truthful": 120
+      },
+      "test": {
+        "deceptive": 120,
+        "truthful": 118
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "gemini_model": "gemini-3.1-flash-lite",
+  "response_source": "live_gemini_api",
+  "live_gemini_verification_status": "verified_live",
+  "genai_status": "completed",
+  "api_requests_made": 0,
+  "cache_hits": 9,
+  "citation_validation_summary": {
+    "explanations_verified": 7,
+    "explanations_rejected": 0,
+    "product_summary_verified": true,
+    "comparative_summary_verified": true
+  },
+  "errors": [],
+  "warnings": [
+    "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators."
+  ],
+  "execution_time_ms": 5691.33
+}

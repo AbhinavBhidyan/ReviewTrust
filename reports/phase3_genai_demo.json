@@ -1,0 +1,2521 @@
+{
+  "genai_status": "completed",
+  "product_category": "consumer_electronics_and_appliances",
+  "phase2_analysis": {
+    "is_single_input": false,
+    "product_category": "consumer_electronics_and_appliances",
+    "total_reviews": 7,
+    "domain_shift_warning": "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+    "timings_ms": {
+      "phase1_classifier_ms": 9.59,
+      "sentiment_inference_ms": 3708.16,
+      "semantic_similarity_ms": 466.56,
+      "total_analysis_ms": 4186.39,
+      "sentiment_model_load_ms": 2963.95,
+      "embedding_model_load_ms": 319.34
+    },
+    "results": [
+      {
+        "review_id": "DEMO_001",
+        "text": "The wireless headphones have reliable 9 hours of battery life on a commute and clear call audio, though the plastic hinge feels slightly stiff out of the box.",
+        "rating": 4.0,
+        "product_category": "consumer_electronics_and_appliances",
+        "fraud_risk": {
+          "predicted_label": 0,
+          "predicted_class": "truthful",
+          "uncalibrated_deceptive_probability": 0.3791,
+          "uncalibrated_truthful_probability": 0.6209,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model_id": "reviewtrust-tfidf-logreg-v1.0.0",
+          "model_version": "1.0.0-phase1-baseline",
+          "was_truncated": false
+        },
+        "sentiment": {
+          "sentiment": "positive",
+          "confidence": 0.6862,
+          "scores": {
+            "negative": 0.0155,
+            "neutral": 0.2982,
+            "positive": 0.6862
+          },
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "device": "cpu",
+          "was_truncated": false
+        },
+        "linguistic_analysis": {
+          "metrics": {
+            "word_count": 28,
+            "char_length": 158,
+            "unique_word_count": 25,
+            "type_token_ratio": 0.893,
+            "exclamation_count": 0,
+            "promotional_phrase_count": 0,
+            "specific_detail_count": 3
+          },
+          "signals": [
+            {
+              "type": "product_specific_details",
+              "severity": "info",
+              "evidence": "9 hours, battery, hinge",
+              "explanation": "Contains measurable or component-specific usage details.",
+              "source": "linguistic_rules"
+            }
+          ]
+        },
+        "rating_consistency": {
+          "rating": 4.0,
+          "status": "consistent",
+          "mismatch_detected": false,
+          "mismatch_type": null,
+          "severity": null,
+          "explanation": "Rating (4/5) is broadly consistent with positive sentiment.",
+          "caveat": "Rating-sentiment mismatch is an auxiliary consistency indicator, not proof of fraud. Sarcasm, mixed pros/cons, nuanced phrasing, or accidental star selection can cause mismatches."
+        },
+        "similar_reviews": [],
+        "evidence_references": [
+          "phase1_classifier:reviewtrust-tfidf-logreg-v1.0.0",
+          "sentiment:cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "linguistic_rules:1_signals",
+          "rating_consistency:consistent"
+        ],
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "warnings": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      },
+      {
+        "review_id": "DEMO_002",
+        "text": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!",
+        "rating": 5.0,
+        "product_category": "consumer_electronics_and_appliances",
+        "fraud_risk": {
+          "predicted_label": 0,
+          "predicted_class": "truthful",
+          "uncalibrated_deceptive_probability": 0.4794,
+          "uncalibrated_truthful_probability": 0.5206,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model_id": "reviewtrust-tfidf-logreg-v1.0.0",
+          "model_version": "1.0.0-phase1-baseline",
+          "was_truncated": false
+        },
+        "sentiment": {
+          "sentiment": "positive",
+          "confidence": 0.9875,
+          "scores": {
+            "negative": 0.0047,
+            "neutral": 0.0078,
+            "positive": 0.9875
+          },
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "device": "cpu",
+          "was_truncated": false
+        },
+        "linguistic_analysis": {
+          "metrics": {
+            "word_count": 9,
+            "char_length": 73,
+            "unique_word_count": 8,
+            "type_token_ratio": 0.889,
+            "exclamation_count": 12,
+            "promotional_phrase_count": 4,
+            "specific_detail_count": 0
+          },
+          "signals": [
+            {
+              "type": "promotional_language",
+              "severity": "medium",
+              "evidence": "highly recommended, best product ever, amazing product, must buy",
+              "explanation": "Detected 4 generic promotional phrase(s); enthusiastic phrasing alone does not prove deception.",
+              "source": "linguistic_rules"
+            },
+            {
+              "type": "excessive_punctuation",
+              "severity": "medium",
+              "evidence": "12 exclamation mark(s), runs=['!!!', '!!!', '!!!', '!!!']",
+              "explanation": "Repeated exclamation emphasis detected.",
+              "source": "linguistic_rules"
+            }
+          ]
+        },
+        "rating_consistency": {
+          "rating": 5.0,
+          "status": "consistent",
+          "mismatch_detected": false,
+          "mismatch_type": null,
+          "severity": null,
+          "explanation": "Rating (5/5) is broadly consistent with positive sentiment.",
+          "caveat": "Rating-sentiment mismatch is an auxiliary consistency indicator, not proof of fraud. Sarcasm, mixed pros/cons, nuanced phrasing, or accidental star selection can cause mismatches."
+        },
+        "similar_reviews": [
+          {
+            "review_id": "DEMO_003",
+            "similarity": 0.8103,
+            "similarity_percent": 81.03,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+          },
+          {
+            "review_id": "DEMO_004",
+            "similarity": 0.8103,
+            "similarity_percent": 81.03,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+          },
+          {
+            "review_id": "DEMO_005",
+            "similarity": 0.7466,
+            "similarity_percent": 74.66,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+          }
+        ],
+        "evidence_references": [
+          "phase1_classifier:reviewtrust-tfidf-logreg-v1.0.0",
+          "sentiment:cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "linguistic_rules:2_signals",
+          "semantic_similarity:DEMO_003,DEMO_004,DEMO_005",
+          "rating_consistency:consistent"
+        ],
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "warnings": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      },
+      {
+        "review_id": "DEMO_003",
+        "text": "Excellent product, amazing quality, must buy, highly recommended!",
+        "rating": 5.0,
+        "product_category": "consumer_electronics_and_appliances",
+        "fraud_risk": {
+          "predicted_label": 0,
+          "predicted_class": "truthful",
+          "uncalibrated_deceptive_probability": 0.4851,
+          "uncalibrated_truthful_probability": 0.5149,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model_id": "reviewtrust-tfidf-logreg-v1.0.0",
+          "model_version": "1.0.0-phase1-baseline",
+          "was_truncated": false
+        },
+        "sentiment": {
+          "sentiment": "positive",
+          "confidence": 0.9825,
+          "scores": {
+            "negative": 0.0061,
+            "neutral": 0.0114,
+            "positive": 0.9825
+          },
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "device": "cpu",
+          "was_truncated": false
+        },
+        "linguistic_analysis": {
+          "metrics": {
+            "word_count": 8,
+            "char_length": 65,
+            "unique_word_count": 8,
+            "type_token_ratio": 1.0,
+            "exclamation_count": 1,
+            "promotional_phrase_count": 3,
+            "specific_detail_count": 0
+          },
+          "signals": [
+            {
+              "type": "promotional_language",
+              "severity": "medium",
+              "evidence": "highly recommended, excellent product, must buy",
+              "explanation": "Detected 3 generic promotional phrase(s); enthusiastic phrasing alone does not prove deception.",
+              "source": "linguistic_rules"
+            }
+          ]
+        },
+        "rating_consistency": {
+          "rating": 5.0,
+          "status": "consistent",
+          "mismatch_detected": false,
+          "mismatch_type": null,
+          "severity": null,
+          "explanation": "Rating (5/5) is broadly consistent with positive sentiment.",
+          "caveat": "Rating-sentiment mismatch is an auxiliary consistency indicator, not proof of fraud. Sarcasm, mixed pros/cons, nuanced phrasing, or accidental star selection can cause mismatches."
+        },
+        "similar_reviews": [
+          {
+            "review_id": "DEMO_004",
+            "similarity": 1.0,
+            "similarity_percent": 100.0,
+            "category": "very_high",
+            "is_exact_duplicate": true,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+          },
+          {
+            "review_id": "DEMO_005",
+            "similarity": 0.8682,
+            "similarity_percent": 86.82,
+            "category": "high",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": true,
+            "matching_snippet": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+          },
+          {
+            "review_id": "DEMO_002",
+            "similarity": 0.8103,
+            "similarity_percent": 81.03,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!"
+          }
+        ],
+        "evidence_references": [
+          "phase1_classifier:reviewtrust-tfidf-logreg-v1.0.0",
+          "sentiment:cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "linguistic_rules:1_signals",
+          "semantic_similarity:DEMO_004,DEMO_005,DEMO_002",
+          "rating_consistency:consistent"
+        ],
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "warnings": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      },
+      {
+        "review_id": "DEMO_004",
+        "text": "Excellent product, amazing quality, must buy, highly recommended!",
+        "rating": 5.0,
+        "product_category": "consumer_electronics_and_appliances",
+        "fraud_risk": {
+          "predicted_label": 0,
+          "predicted_class": "truthful",
+          "uncalibrated_deceptive_probability": 0.4851,
+          "uncalibrated_truthful_probability": 0.5149,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model_id": "reviewtrust-tfidf-logreg-v1.0.0",
+          "model_version": "1.0.0-phase1-baseline",
+          "was_truncated": false
+        },
+        "sentiment": {
+          "sentiment": "positive",
+          "confidence": 0.9825,
+          "scores": {
+            "negative": 0.0061,
+            "neutral": 0.0114,
+            "positive": 0.9825
+          },
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "device": "cpu",
+          "was_truncated": false
+        },
+        "linguistic_analysis": {
+          "metrics": {
+            "word_count": 8,
+            "char_length": 65,
+            "unique_word_count": 8,
+            "type_token_ratio": 1.0,
+            "exclamation_count": 1,
+            "promotional_phrase_count": 3,
+            "specific_detail_count": 0
+          },
+          "signals": [
+            {
+              "type": "promotional_language",
+              "severity": "medium",
+              "evidence": "highly recommended, excellent product, must buy",
+              "explanation": "Detected 3 generic promotional phrase(s); enthusiastic phrasing alone does not prove deception.",
+              "source": "linguistic_rules"
+            }
+          ]
+        },
+        "rating_consistency": {
+          "rating": 5.0,
+          "status": "consistent",
+          "mismatch_detected": false,
+          "mismatch_type": null,
+          "severity": null,
+          "explanation": "Rating (5/5) is broadly consistent with positive sentiment.",
+          "caveat": "Rating-sentiment mismatch is an auxiliary consistency indicator, not proof of fraud. Sarcasm, mixed pros/cons, nuanced phrasing, or accidental star selection can cause mismatches."
+        },
+        "similar_reviews": [
+          {
+            "review_id": "DEMO_003",
+            "similarity": 1.0,
+            "similarity_percent": 100.0,
+            "category": "very_high",
+            "is_exact_duplicate": true,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+          },
+          {
+            "review_id": "DEMO_005",
+            "similarity": 0.8682,
+            "similarity_percent": 86.82,
+            "category": "high",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": true,
+            "matching_snippet": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+          },
+          {
+            "review_id": "DEMO_002",
+            "similarity": 0.8103,
+            "similarity_percent": 81.03,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!"
+          }
+        ],
+        "evidence_references": [
+          "phase1_classifier:reviewtrust-tfidf-logreg-v1.0.0",
+          "sentiment:cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "linguistic_rules:1_signals",
+          "semantic_similarity:DEMO_003,DEMO_005,DEMO_002",
+          "rating_consistency:consistent"
+        ],
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "warnings": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      },
+      {
+        "review_id": "DEMO_005",
+        "text": "Superb product, wonderful quality, definitely buy it, strongly recommended!",
+        "rating": 5.0,
+        "product_category": "consumer_electronics_and_appliances",
+        "fraud_risk": {
+          "predicted_label": 1,
+          "predicted_class": "deceptive",
+          "uncalibrated_deceptive_probability": 0.512,
+          "uncalibrated_truthful_probability": 0.488,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model_id": "reviewtrust-tfidf-logreg-v1.0.0",
+          "model_version": "1.0.0-phase1-baseline",
+          "was_truncated": false
+        },
+        "sentiment": {
+          "sentiment": "positive",
+          "confidence": 0.9835,
+          "scores": {
+            "negative": 0.0061,
+            "neutral": 0.0104,
+            "positive": 0.9835
+          },
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "device": "cpu",
+          "was_truncated": false
+        },
+        "linguistic_analysis": {
+          "metrics": {
+            "word_count": 9,
+            "char_length": 75,
+            "unique_word_count": 9,
+            "type_token_ratio": 1.0,
+            "exclamation_count": 1,
+            "promotional_phrase_count": 0,
+            "specific_detail_count": 0
+          },
+          "signals": []
+        },
+        "rating_consistency": {
+          "rating": 5.0,
+          "status": "consistent",
+          "mismatch_detected": false,
+          "mismatch_type": null,
+          "severity": null,
+          "explanation": "Rating (5/5) is broadly consistent with positive sentiment.",
+          "caveat": "Rating-sentiment mismatch is an auxiliary consistency indicator, not proof of fraud. Sarcasm, mixed pros/cons, nuanced phrasing, or accidental star selection can cause mismatches."
+        },
+        "similar_reviews": [
+          {
+            "review_id": "DEMO_003",
+            "similarity": 0.8682,
+            "similarity_percent": 86.82,
+            "category": "high",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": true,
+            "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+          },
+          {
+            "review_id": "DEMO_004",
+            "similarity": 0.8682,
+            "similarity_percent": 86.82,
+            "category": "high",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": true,
+            "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+          },
+          {
+            "review_id": "DEMO_002",
+            "similarity": 0.7466,
+            "similarity_percent": 74.66,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!"
+          }
+        ],
+        "evidence_references": [
+          "phase1_classifier:reviewtrust-tfidf-logreg-v1.0.0",
+          "sentiment:cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "linguistic_rules:0_signals",
+          "semantic_similarity:DEMO_003,DEMO_004,DEMO_002",
+          "rating_consistency:consistent"
+        ],
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "warnings": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      },
+      {
+        "review_id": "DEMO_006",
+        "text": "Delivery arrived two days early and the espresso maker brews smooth, rich shots every morning. Very happy with the stainless steel build!",
+        "rating": 1.0,
+        "product_category": "consumer_electronics_and_appliances",
+        "fraud_risk": {
+          "predicted_label": 0,
+          "predicted_class": "truthful",
+          "uncalibrated_deceptive_probability": 0.292,
+          "uncalibrated_truthful_probability": 0.708,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model_id": "reviewtrust-tfidf-logreg-v1.0.0",
+          "model_version": "1.0.0-phase1-baseline",
+          "was_truncated": false
+        },
+        "sentiment": {
+          "sentiment": "positive",
+          "confidence": 0.9848,
+          "scores": {
+            "negative": 0.0025,
+            "neutral": 0.0127,
+            "positive": 0.9848
+          },
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "device": "cpu",
+          "was_truncated": false
+        },
+        "linguistic_analysis": {
+          "metrics": {
+            "word_count": 22,
+            "char_length": 137,
+            "unique_word_count": 21,
+            "type_token_ratio": 0.955,
+            "exclamation_count": 1,
+            "promotional_phrase_count": 0,
+            "specific_detail_count": 1
+          },
+          "signals": [
+            {
+              "type": "product_specific_details",
+              "severity": "info",
+              "evidence": "delivery",
+              "explanation": "Contains measurable or component-specific usage details.",
+              "source": "linguistic_rules"
+            }
+          ]
+        },
+        "rating_consistency": {
+          "rating": 1.0,
+          "status": "mismatch",
+          "mismatch_detected": true,
+          "mismatch_type": "low_rating_positive_text",
+          "severity": "medium",
+          "explanation": "Low rating (1/5) conflicts with positive review sentiment (confidence=0.98).",
+          "caveat": "Rating-sentiment mismatch is an auxiliary consistency indicator, not proof of fraud. Sarcasm, mixed pros/cons, nuanced phrasing, or accidental star selection can cause mismatches."
+        },
+        "similar_reviews": [],
+        "evidence_references": [
+          "phase1_classifier:reviewtrust-tfidf-logreg-v1.0.0",
+          "sentiment:cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "linguistic_rules:1_signals",
+          "rating_consistency:mismatch"
+        ],
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "warnings": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      },
+      {
+        "review_id": "DEMO_007",
+        "text": "The blender motor overheated and smelled like burning plastic on the second day. Customer refund support never replied after two weeks.",
+        "rating": 5.0,
+        "product_category": "consumer_electronics_and_appliances",
+        "fraud_risk": {
+          "predicted_label": 0,
+          "predicted_class": "truthful",
+          "uncalibrated_deceptive_probability": 0.4477,
+          "uncalibrated_truthful_probability": 0.5523,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model_id": "reviewtrust-tfidf-logreg-v1.0.0",
+          "model_version": "1.0.0-phase1-baseline",
+          "was_truncated": false
+        },
+        "sentiment": {
+          "sentiment": "negative",
+          "confidence": 0.9352,
+          "scores": {
+            "negative": 0.9352,
+            "neutral": 0.0596,
+            "positive": 0.0052
+          },
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "device": "cpu",
+          "was_truncated": false
+        },
+        "linguistic_analysis": {
+          "metrics": {
+            "word_count": 21,
+            "char_length": 135,
+            "unique_word_count": 20,
+            "type_token_ratio": 0.952,
+            "exclamation_count": 0,
+            "promotional_phrase_count": 0,
+            "specific_detail_count": 1
+          },
+          "signals": [
+            {
+              "type": "product_specific_details",
+              "severity": "info",
+              "evidence": "refund",
+              "explanation": "Contains measurable or component-specific usage details.",
+              "source": "linguistic_rules"
+            }
+          ]
+        },
+        "rating_consistency": {
+          "rating": 5.0,
+          "status": "mismatch",
+          "mismatch_detected": true,
+          "mismatch_type": "high_rating_negative_text",
+          "severity": "medium",
+          "explanation": "High rating (5/5) conflicts with negative review sentiment (confidence=0.94).",
+          "caveat": "Rating-sentiment mismatch is an auxiliary consistency indicator, not proof of fraud. Sarcasm, mixed pros/cons, nuanced phrasing, or accidental star selection can cause mismatches."
+        },
+        "similar_reviews": [],
+        "evidence_references": [
+          "phase1_classifier:reviewtrust-tfidf-logreg-v1.0.0",
+          "sentiment:cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "linguistic_rules:1_signals",
+          "rating_consistency:mismatch"
+        ],
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "warnings": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      }
+    ],
+    "evidence_packets": [
+      {
+        "schema_version": "1.0.0",
+        "review_id": "DEMO_001",
+        "review_excerpt": "The wireless headphones have reliable 9 hours of battery life on a commute and clear call audio, though the plastic hinge feels slightly stiff out of the box.",
+        "fraud_risk": {
+          "predicted_class": "truthful",
+          "score": 0.3791,
+          "calibrated": false,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model": "reviewtrust-tfidf-logreg-v1.0.0",
+          "source": "phase1_tfidf_logreg"
+        },
+        "sentiment": {
+          "label": "positive",
+          "confidence": 0.6862,
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "source": "transformer_sentiment"
+        },
+        "similar_reviews": [],
+        "signals": [
+          {
+            "type": "product_specific_details",
+            "severity": "info",
+            "evidence": "9 hours, battery, hinge",
+            "source": "linguistic_rules"
+          }
+        ],
+        "rating_consistency": {
+          "rating": 4.0,
+          "status": "consistent",
+          "mismatch_detected": false,
+          "explanation": "Rating (4/5) is broadly consistent with positive sentiment.",
+          "source": "rating_consistency"
+        },
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "limitations": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "review_id": "DEMO_002",
+        "review_excerpt": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!",
+        "fraud_risk": {
+          "predicted_class": "truthful",
+          "score": 0.4794,
+          "calibrated": false,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model": "reviewtrust-tfidf-logreg-v1.0.0",
+          "source": "phase1_tfidf_logreg"
+        },
+        "sentiment": {
+          "label": "positive",
+          "confidence": 0.9875,
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "source": "transformer_sentiment"
+        },
+        "similar_reviews": [
+          {
+            "review_id": "DEMO_003",
+            "similarity": 0.8103,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "source": "semantic_similarity"
+          },
+          {
+            "review_id": "DEMO_004",
+            "similarity": 0.8103,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "source": "semantic_similarity"
+          },
+          {
+            "review_id": "DEMO_005",
+            "similarity": 0.7466,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "source": "semantic_similarity"
+          }
+        ],
+        "signals": [
+          {
+            "type": "promotional_language",
+            "severity": "medium",
+            "evidence": "highly recommended, best product ever, amazing product, must buy",
+            "source": "linguistic_rules"
+          },
+          {
+            "type": "excessive_punctuation",
+            "severity": "medium",
+            "evidence": "12 exclamation mark(s), runs=['!!!', '!!!', '!!!', '!!!']",
+            "source": "linguistic_rules"
+          }
+        ],
+        "rating_consistency": {
+          "rating": 5.0,
+          "status": "consistent",
+          "mismatch_detected": false,
+          "explanation": "Rating (5/5) is broadly consistent with positive sentiment.",
+          "source": "rating_consistency"
+        },
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "limitations": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "review_id": "DEMO_003",
+        "review_excerpt": "Excellent product, amazing quality, must buy, highly recommended!",
+        "fraud_risk": {
+          "predicted_class": "truthful",
+          "score": 0.4851,
+          "calibrated": false,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model": "reviewtrust-tfidf-logreg-v1.0.0",
+          "source": "phase1_tfidf_logreg"
+        },
+        "sentiment": {
+          "label": "positive",
+          "confidence": 0.9825,
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "source": "transformer_sentiment"
+        },
+        "similar_reviews": [
+          {
+            "review_id": "DEMO_004",
+            "similarity": 1.0,
+            "category": "very_high",
+            "is_exact_duplicate": true,
+            "is_potential_paraphrase": false,
+            "source": "semantic_similarity"
+          },
+          {
+            "review_id": "DEMO_005",
+            "similarity": 0.8682,
+            "category": "high",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": true,
+            "source": "semantic_similarity"
+          },
+          {
+            "review_id": "DEMO_002",
+            "similarity": 0.8103,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "source": "semantic_similarity"
+          }
+        ],
+        "signals": [
+          {
+            "type": "promotional_language",
+            "severity": "medium",
+            "evidence": "highly recommended, excellent product, must buy",
+            "source": "linguistic_rules"
+          }
+        ],
+        "rating_consistency": {
+          "rating": 5.0,
+          "status": "consistent",
+          "mismatch_detected": false,
+          "explanation": "Rating (5/5) is broadly consistent with positive sentiment.",
+          "source": "rating_consistency"
+        },
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "limitations": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "review_id": "DEMO_004",
+        "review_excerpt": "Excellent product, amazing quality, must buy, highly recommended!",
+        "fraud_risk": {
+          "predicted_class": "truthful",
+          "score": 0.4851,
+          "calibrated": false,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model": "reviewtrust-tfidf-logreg-v1.0.0",
+          "source": "phase1_tfidf_logreg"
+        },
+        "sentiment": {
+          "label": "positive",
+          "confidence": 0.9825,
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "source": "transformer_sentiment"
+        },
+        "similar_reviews": [
+          {
+            "review_id": "DEMO_003",
+            "similarity": 1.0,
+            "category": "very_high",
+            "is_exact_duplicate": true,
+            "is_potential_paraphrase": false,
+            "source": "semantic_similarity"
+          },
+          {
+            "review_id": "DEMO_005",
+            "similarity": 0.8682,
+            "category": "high",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": true,
+            "source": "semantic_similarity"
+          },
+          {
+            "review_id": "DEMO_002",
+            "similarity": 0.8103,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "source": "semantic_similarity"
+          }
+        ],
+        "signals": [
+          {
+            "type": "promotional_language",
+            "severity": "medium",
+            "evidence": "highly recommended, excellent product, must buy",
+            "source": "linguistic_rules"
+          }
+        ],
+        "rating_consistency": {
+          "rating": 5.0,
+          "status": "consistent",
+          "mismatch_detected": false,
+          "explanation": "Rating (5/5) is broadly consistent with positive sentiment.",
+          "source": "rating_consistency"
+        },
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "limitations": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "review_id": "DEMO_005",
+        "review_excerpt": "Superb product, wonderful quality, definitely buy it, strongly recommended!",
+        "fraud_risk": {
+          "predicted_class": "deceptive",
+          "score": 0.512,
+          "calibrated": false,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model": "reviewtrust-tfidf-logreg-v1.0.0",
+          "source": "phase1_tfidf_logreg"
+        },
+        "sentiment": {
+          "label": "positive",
+          "confidence": 0.9835,
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "source": "transformer_sentiment"
+        },
+        "similar_reviews": [
+          {
+            "review_id": "DEMO_003",
+            "similarity": 0.8682,
+            "category": "high",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": true,
+            "source": "semantic_similarity"
+          },
+          {
+            "review_id": "DEMO_004",
+            "similarity": 0.8682,
+            "category": "high",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": true,
+            "source": "semantic_similarity"
+          },
+          {
+            "review_id": "DEMO_002",
+            "similarity": 0.7466,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "source": "semantic_similarity"
+          }
+        ],
+        "signals": [],
+        "rating_consistency": {
+          "rating": 5.0,
+          "status": "consistent",
+          "mismatch_detected": false,
+          "explanation": "Rating (5/5) is broadly consistent with positive sentiment.",
+          "source": "rating_consistency"
+        },
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "limitations": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "review_id": "DEMO_006",
+        "review_excerpt": "Delivery arrived two days early and the espresso maker brews smooth, rich shots every morning. Very happy with the stainless steel build!",
+        "fraud_risk": {
+          "predicted_class": "truthful",
+          "score": 0.292,
+          "calibrated": false,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model": "reviewtrust-tfidf-logreg-v1.0.0",
+          "source": "phase1_tfidf_logreg"
+        },
+        "sentiment": {
+          "label": "positive",
+          "confidence": 0.9848,
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "source": "transformer_sentiment"
+        },
+        "similar_reviews": [],
+        "signals": [
+          {
+            "type": "product_specific_details",
+            "severity": "info",
+            "evidence": "delivery",
+            "source": "linguistic_rules"
+          },
+          {
+            "type": "low_rating_positive_text",
+            "severity": "medium",
+            "evidence": "Low rating (1/5) conflicts with positive review sentiment (confidence=0.98).",
+            "source": "rating_consistency"
+          }
+        ],
+        "rating_consistency": {
+          "rating": 1.0,
+          "status": "mismatch",
+          "mismatch_detected": true,
+          "explanation": "Low rating (1/5) conflicts with positive review sentiment (confidence=0.98).",
+          "source": "rating_consistency"
+        },
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "limitations": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "review_id": "DEMO_007",
+        "review_excerpt": "The blender motor overheated and smelled like burning plastic on the second day. Customer refund support never replied after two weeks.",
+        "fraud_risk": {
+          "predicted_class": "truthful",
+          "score": 0.4477,
+          "calibrated": false,
+          "calibration_status": "uncalibrated_logistic_regression_probability",
+          "model": "reviewtrust-tfidf-logreg-v1.0.0",
+          "source": "phase1_tfidf_logreg"
+        },
+        "sentiment": {
+          "label": "negative",
+          "confidence": 0.9352,
+          "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "source": "transformer_sentiment"
+        },
+        "similar_reviews": [],
+        "signals": [
+          {
+            "type": "product_specific_details",
+            "severity": "info",
+            "evidence": "refund",
+            "source": "linguistic_rules"
+          },
+          {
+            "type": "high_rating_negative_text",
+            "severity": "medium",
+            "evidence": "High rating (5/5) conflicts with negative review sentiment (confidence=0.94).",
+            "source": "rating_consistency"
+          }
+        ],
+        "rating_consistency": {
+          "rating": 5.0,
+          "status": "mismatch",
+          "mismatch_detected": true,
+          "explanation": "High rating (5/5) conflicts with negative review sentiment (confidence=0.94).",
+          "source": "rating_consistency"
+        },
+        "models": {
+          "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+          "fraud_classifier_version": "1.0.0-phase1-baseline",
+          "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+          "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+        },
+        "limitations": [
+          "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+          "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+          "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+        ]
+      }
+    ],
+    "similarity_report": {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "device": "cpu",
+      "total_reviews": 7,
+      "min_similarity_threshold": 0.7,
+      "disclaimer": "Provisional display bands only; not validated fraud-detection thresholds. High semantic similarity does not prove coordinated fraud.",
+      "pairs": [
+        {
+          "review_id_a": "DEMO_003",
+          "review_id_b": "DEMO_004",
+          "similarity": 1.0,
+          "similarity_percent": 100.0,
+          "category": "very_high",
+          "is_exact_duplicate": true,
+          "is_potential_paraphrase": false,
+          "snippet_a": "Excellent product, amazing quality, must buy, highly recommended!",
+          "snippet_b": "Excellent product, amazing quality, must buy, highly recommended!"
+        },
+        {
+          "review_id_a": "DEMO_003",
+          "review_id_b": "DEMO_005",
+          "similarity": 0.8682,
+          "similarity_percent": 86.82,
+          "category": "high",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": true,
+          "snippet_a": "Excellent product, amazing quality, must buy, highly recommended!",
+          "snippet_b": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+        },
+        {
+          "review_id_a": "DEMO_004",
+          "review_id_b": "DEMO_005",
+          "similarity": 0.8682,
+          "similarity_percent": 86.82,
+          "category": "high",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": true,
+          "snippet_a": "Excellent product, amazing quality, must buy, highly recommended!",
+          "snippet_b": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+        },
+        {
+          "review_id_a": "DEMO_002",
+          "review_id_b": "DEMO_003",
+          "similarity": 0.8103,
+          "similarity_percent": 81.03,
+          "category": "moderate",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": false,
+          "snippet_a": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!",
+          "snippet_b": "Excellent product, amazing quality, must buy, highly recommended!"
+        },
+        {
+          "review_id_a": "DEMO_002",
+          "review_id_b": "DEMO_004",
+          "similarity": 0.8103,
+          "similarity_percent": 81.03,
+          "category": "moderate",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": false,
+          "snippet_a": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!",
+          "snippet_b": "Excellent product, amazing quality, must buy, highly recommended!"
+        },
+        {
+          "review_id_a": "DEMO_002",
+          "review_id_b": "DEMO_005",
+          "similarity": 0.7466,
+          "similarity_percent": 74.66,
+          "category": "moderate",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": false,
+          "snippet_a": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!",
+          "snippet_b": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+        }
+      ],
+      "exact_duplicates": [
+        {
+          "review_id_a": "DEMO_003",
+          "review_id_b": "DEMO_004",
+          "similarity": 1.0,
+          "similarity_percent": 100.0,
+          "category": "very_high",
+          "is_exact_duplicate": true,
+          "is_potential_paraphrase": false,
+          "snippet_a": "Excellent product, amazing quality, must buy, highly recommended!",
+          "snippet_b": "Excellent product, amazing quality, must buy, highly recommended!"
+        }
+      ],
+      "potential_paraphrases": [
+        {
+          "review_id_a": "DEMO_003",
+          "review_id_b": "DEMO_005",
+          "similarity": 0.8682,
+          "similarity_percent": 86.82,
+          "category": "high",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": true,
+          "snippet_a": "Excellent product, amazing quality, must buy, highly recommended!",
+          "snippet_b": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+        },
+        {
+          "review_id_a": "DEMO_004",
+          "review_id_b": "DEMO_005",
+          "similarity": 0.8682,
+          "similarity_percent": 86.82,
+          "category": "high",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": true,
+          "snippet_a": "Excellent product, amazing quality, must buy, highly recommended!",
+          "snippet_b": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+        }
+      ],
+      "per_review_matches": {
+        "DEMO_001": [],
+        "DEMO_002": [
+          {
+            "review_id": "DEMO_003",
+            "similarity": 0.8103,
+            "similarity_percent": 81.03,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+          },
+          {
+            "review_id": "DEMO_004",
+            "similarity": 0.8103,
+            "similarity_percent": 81.03,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+          },
+          {
+            "review_id": "DEMO_005",
+            "similarity": 0.7466,
+            "similarity_percent": 74.66,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+          }
+        ],
+        "DEMO_003": [
+          {
+            "review_id": "DEMO_004",
+            "similarity": 1.0,
+            "similarity_percent": 100.0,
+            "category": "very_high",
+            "is_exact_duplicate": true,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+          },
+          {
+            "review_id": "DEMO_005",
+            "similarity": 0.8682,
+            "similarity_percent": 86.82,
+            "category": "high",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": true,
+            "matching_snippet": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+          },
+          {
+            "review_id": "DEMO_002",
+            "similarity": 0.8103,
+            "similarity_percent": 81.03,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!"
+          }
+        ],
+        "DEMO_004": [
+          {
+            "review_id": "DEMO_003",
+            "similarity": 1.0,
+            "similarity_percent": 100.0,
+            "category": "very_high",
+            "is_exact_duplicate": true,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+          },
+          {
+            "review_id": "DEMO_005",
+            "similarity": 0.8682,
+            "similarity_percent": 86.82,
+            "category": "high",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": true,
+            "matching_snippet": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+          },
+          {
+            "review_id": "DEMO_002",
+            "similarity": 0.8103,
+            "similarity_percent": 81.03,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!"
+          }
+        ],
+        "DEMO_005": [
+          {
+            "review_id": "DEMO_003",
+            "similarity": 0.8682,
+            "similarity_percent": 86.82,
+            "category": "high",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": true,
+            "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+          },
+          {
+            "review_id": "DEMO_004",
+            "similarity": 0.8682,
+            "similarity_percent": 86.82,
+            "category": "high",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": true,
+            "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+          },
+          {
+            "review_id": "DEMO_002",
+            "similarity": 0.7466,
+            "similarity_percent": 74.66,
+            "category": "moderate",
+            "is_exact_duplicate": false,
+            "is_potential_paraphrase": false,
+            "matching_snippet": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!"
+          }
+        ],
+        "DEMO_006": [],
+        "DEMO_007": []
+      }
+    }
+  },
+  "evidence_packets": [
+    {
+      "schema_version": "1.0.0",
+      "review_id": "DEMO_001",
+      "review_excerpt": "The wireless headphones have reliable 9 hours of battery life on a commute and clear call audio, though the plastic hinge feels slightly stiff out of the box.",
+      "fraud_risk": {
+        "predicted_class": "truthful",
+        "score": 0.3791,
+        "calibrated": false,
+        "calibration_status": "uncalibrated_logistic_regression_probability",
+        "model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "source": "phase1_tfidf_logreg"
+      },
+      "sentiment": {
+        "label": "positive",
+        "confidence": 0.6862,
+        "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "source": "transformer_sentiment"
+      },
+      "similar_reviews": [],
+      "signals": [
+        {
+          "type": "product_specific_details",
+          "severity": "info",
+          "evidence": "9 hours, battery, hinge",
+          "source": "linguistic_rules"
+        }
+      ],
+      "rating_consistency": {
+        "rating": 4.0,
+        "status": "consistent",
+        "mismatch_detected": false,
+        "explanation": "Rating (4/5) is broadly consistent with positive sentiment.",
+        "source": "rating_consistency"
+      },
+      "models": {
+        "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+        "fraud_classifier_version": "1.0.0-phase1-baseline",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      },
+      "limitations": [
+        "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+        "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+        "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "review_id": "DEMO_002",
+      "review_excerpt": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!",
+      "fraud_risk": {
+        "predicted_class": "truthful",
+        "score": 0.4794,
+        "calibrated": false,
+        "calibration_status": "uncalibrated_logistic_regression_probability",
+        "model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "source": "phase1_tfidf_logreg"
+      },
+      "sentiment": {
+        "label": "positive",
+        "confidence": 0.9875,
+        "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "source": "transformer_sentiment"
+      },
+      "similar_reviews": [
+        {
+          "review_id": "DEMO_003",
+          "similarity": 0.8103,
+          "category": "moderate",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": false,
+          "source": "semantic_similarity"
+        },
+        {
+          "review_id": "DEMO_004",
+          "similarity": 0.8103,
+          "category": "moderate",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": false,
+          "source": "semantic_similarity"
+        },
+        {
+          "review_id": "DEMO_005",
+          "similarity": 0.7466,
+          "category": "moderate",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": false,
+          "source": "semantic_similarity"
+        }
+      ],
+      "signals": [
+        {
+          "type": "promotional_language",
+          "severity": "medium",
+          "evidence": "highly recommended, best product ever, amazing product, must buy",
+          "source": "linguistic_rules"
+        },
+        {
+          "type": "excessive_punctuation",
+          "severity": "medium",
+          "evidence": "12 exclamation mark(s), runs=['!!!', '!!!', '!!!', '!!!']",
+          "source": "linguistic_rules"
+        }
+      ],
+      "rating_consistency": {
+        "rating": 5.0,
+        "status": "consistent",
+        "mismatch_detected": false,
+        "explanation": "Rating (5/5) is broadly consistent with positive sentiment.",
+        "source": "rating_consistency"
+      },
+      "models": {
+        "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+        "fraud_classifier_version": "1.0.0-phase1-baseline",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      },
+      "limitations": [
+        "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+        "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+        "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "review_id": "DEMO_003",
+      "review_excerpt": "Excellent product, amazing quality, must buy, highly recommended!",
+      "fraud_risk": {
+        "predicted_class": "truthful",
+        "score": 0.4851,
+        "calibrated": false,
+        "calibration_status": "uncalibrated_logistic_regression_probability",
+        "model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "source": "phase1_tfidf_logreg"
+      },
+      "sentiment": {
+        "label": "positive",
+        "confidence": 0.9825,
+        "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "source": "transformer_sentiment"
+      },
+      "similar_reviews": [
+        {
+          "review_id": "DEMO_004",
+          "similarity": 1.0,
+          "category": "very_high",
+          "is_exact_duplicate": true,
+          "is_potential_paraphrase": false,
+          "source": "semantic_similarity"
+        },
+        {
+          "review_id": "DEMO_005",
+          "similarity": 0.8682,
+          "category": "high",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": true,
+          "source": "semantic_similarity"
+        },
+        {
+          "review_id": "DEMO_002",
+          "similarity": 0.8103,
+          "category": "moderate",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": false,
+          "source": "semantic_similarity"
+        }
+      ],
+      "signals": [
+        {
+          "type": "promotional_language",
+          "severity": "medium",
+          "evidence": "highly recommended, excellent product, must buy",
+          "source": "linguistic_rules"
+        }
+      ],
+      "rating_consistency": {
+        "rating": 5.0,
+        "status": "consistent",
+        "mismatch_detected": false,
+        "explanation": "Rating (5/5) is broadly consistent with positive sentiment.",
+        "source": "rating_consistency"
+      },
+      "models": {
+        "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+        "fraud_classifier_version": "1.0.0-phase1-baseline",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      },
+      "limitations": [
+        "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+        "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+        "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "review_id": "DEMO_004",
+      "review_excerpt": "Excellent product, amazing quality, must buy, highly recommended!",
+      "fraud_risk": {
+        "predicted_class": "truthful",
+        "score": 0.4851,
+        "calibrated": false,
+        "calibration_status": "uncalibrated_logistic_regression_probability",
+        "model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "source": "phase1_tfidf_logreg"
+      },
+      "sentiment": {
+        "label": "positive",
+        "confidence": 0.9825,
+        "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "source": "transformer_sentiment"
+      },
+      "similar_reviews": [
+        {
+          "review_id": "DEMO_003",
+          "similarity": 1.0,
+          "category": "very_high",
+          "is_exact_duplicate": true,
+          "is_potential_paraphrase": false,
+          "source": "semantic_similarity"
+        },
+        {
+          "review_id": "DEMO_005",
+          "similarity": 0.8682,
+          "category": "high",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": true,
+          "source": "semantic_similarity"
+        },
+        {
+          "review_id": "DEMO_002",
+          "similarity": 0.8103,
+          "category": "moderate",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": false,
+          "source": "semantic_similarity"
+        }
+      ],
+      "signals": [
+        {
+          "type": "promotional_language",
+          "severity": "medium",
+          "evidence": "highly recommended, excellent product, must buy",
+          "source": "linguistic_rules"
+        }
+      ],
+      "rating_consistency": {
+        "rating": 5.0,
+        "status": "consistent",
+        "mismatch_detected": false,
+        "explanation": "Rating (5/5) is broadly consistent with positive sentiment.",
+        "source": "rating_consistency"
+      },
+      "models": {
+        "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+        "fraud_classifier_version": "1.0.0-phase1-baseline",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      },
+      "limitations": [
+        "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+        "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+        "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "review_id": "DEMO_005",
+      "review_excerpt": "Superb product, wonderful quality, definitely buy it, strongly recommended!",
+      "fraud_risk": {
+        "predicted_class": "deceptive",
+        "score": 0.512,
+        "calibrated": false,
+        "calibration_status": "uncalibrated_logistic_regression_probability",
+        "model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "source": "phase1_tfidf_logreg"
+      },
+      "sentiment": {
+        "label": "positive",
+        "confidence": 0.9835,
+        "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "source": "transformer_sentiment"
+      },
+      "similar_reviews": [
+        {
+          "review_id": "DEMO_003",
+          "similarity": 0.8682,
+          "category": "high",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": true,
+          "source": "semantic_similarity"
+        },
+        {
+          "review_id": "DEMO_004",
+          "similarity": 0.8682,
+          "category": "high",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": true,
+          "source": "semantic_similarity"
+        },
+        {
+          "review_id": "DEMO_002",
+          "similarity": 0.7466,
+          "category": "moderate",
+          "is_exact_duplicate": false,
+          "is_potential_paraphrase": false,
+          "source": "semantic_similarity"
+        }
+      ],
+      "signals": [],
+      "rating_consistency": {
+        "rating": 5.0,
+        "status": "consistent",
+        "mismatch_detected": false,
+        "explanation": "Rating (5/5) is broadly consistent with positive sentiment.",
+        "source": "rating_consistency"
+      },
+      "models": {
+        "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+        "fraud_classifier_version": "1.0.0-phase1-baseline",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      },
+      "limitations": [
+        "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+        "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+        "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "review_id": "DEMO_006",
+      "review_excerpt": "Delivery arrived two days early and the espresso maker brews smooth, rich shots every morning. Very happy with the stainless steel build!",
+      "fraud_risk": {
+        "predicted_class": "truthful",
+        "score": 0.292,
+        "calibrated": false,
+        "calibration_status": "uncalibrated_logistic_regression_probability",
+        "model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "source": "phase1_tfidf_logreg"
+      },
+      "sentiment": {
+        "label": "positive",
+        "confidence": 0.9848,
+        "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "source": "transformer_sentiment"
+      },
+      "similar_reviews": [],
+      "signals": [
+        {
+          "type": "product_specific_details",
+          "severity": "info",
+          "evidence": "delivery",
+          "source": "linguistic_rules"
+        },
+        {
+          "type": "low_rating_positive_text",
+          "severity": "medium",
+          "evidence": "Low rating (1/5) conflicts with positive review sentiment (confidence=0.98).",
+          "source": "rating_consistency"
+        }
+      ],
+      "rating_consistency": {
+        "rating": 1.0,
+        "status": "mismatch",
+        "mismatch_detected": true,
+        "explanation": "Low rating (1/5) conflicts with positive review sentiment (confidence=0.98).",
+        "source": "rating_consistency"
+      },
+      "models": {
+        "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+        "fraud_classifier_version": "1.0.0-phase1-baseline",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      },
+      "limitations": [
+        "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+        "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+        "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "review_id": "DEMO_007",
+      "review_excerpt": "The blender motor overheated and smelled like burning plastic on the second day. Customer refund support never replied after two weeks.",
+      "fraud_risk": {
+        "predicted_class": "truthful",
+        "score": 0.4477,
+        "calibrated": false,
+        "calibration_status": "uncalibrated_logistic_regression_probability",
+        "model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "source": "phase1_tfidf_logreg"
+      },
+      "sentiment": {
+        "label": "negative",
+        "confidence": 0.9352,
+        "model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "source": "transformer_sentiment"
+      },
+      "similar_reviews": [],
+      "signals": [
+        {
+          "type": "product_specific_details",
+          "severity": "info",
+          "evidence": "refund",
+          "source": "linguistic_rules"
+        },
+        {
+          "type": "high_rating_negative_text",
+          "severity": "medium",
+          "evidence": "High rating (5/5) conflicts with negative review sentiment (confidence=0.94).",
+          "source": "rating_consistency"
+        }
+      ],
+      "rating_consistency": {
+        "rating": 5.0,
+        "status": "mismatch",
+        "mismatch_detected": true,
+        "explanation": "High rating (5/5) conflicts with negative review sentiment (confidence=0.94).",
+        "source": "rating_consistency"
+      },
+      "models": {
+        "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+        "fraud_classifier_version": "1.0.0-phase1-baseline",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      },
+      "limitations": [
+        "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+        "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+        "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "review_id": "DEMO_001",
+      "summary": "The review for the wireless headphones is classified as truthful by the Phase 1 model, with a low risk score of 0.3791. The content provides specific product details regarding battery life and build quality, which aligns with the positive sentiment detected by the transformer model and the consistent 4-star rating.",
+      "risk_factors": [
+        {
+          "description": "The review contains specific product-related details such as battery life duration and hinge construction, which are consistent with genuine user feedback.",
+          "evidence_ids": [
+            "DEMO_001"
+          ],
+          "signal_type": "product_specific_details",
+          "cited_numeric_values": [
+            9.0
+          ]
+        }
+      ],
+      "limitations": [
+        "The Phase 1 classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4) and its performance on this product category has not been independently validated.",
+        "The fraud risk score of 0.3791 is an uncalibrated logistic regression probability and should not be interpreted as a verified trustworthiness metric.",
+        "The analysis lacks behavioral metadata such as reviewer history, timestamps, and verified purchase status, relying solely on text and rating data."
+      ],
+      "provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    },
+    {
+      "review_id": "DEMO_002",
+      "summary": "The review DEMO_002 exhibits highly positive sentiment and contains significant promotional language and excessive punctuation. While the Phase 1 fraud classifier assigns a score of 0.4794, suggesting a truthful classification, the presence of repetitive, high-intensity phrasing warrants further inspection for potential bias or lack of substantive content.",
+      "risk_factors": [
+        {
+          "description": "The review contains promotional language including phrases like 'highly recommended' and 'best product ever'.",
+          "evidence_ids": [
+            "DEMO_002"
+          ],
+          "signal_type": "promotional_language",
+          "cited_numeric_values": []
+        },
+        {
+          "description": "The review utilizes excessive punctuation, specifically 12 exclamation marks across four segments.",
+          "evidence_ids": [
+            "DEMO_002"
+          ],
+          "signal_type": "excessive_punctuation",
+          "cited_numeric_values": [
+            12.0
+          ]
+        },
+        {
+          "description": "The review shows moderate semantic similarity to other reviews (DEMO_003, DEMO_004, DEMO_005), which may indicate a pattern of generic feedback.",
+          "evidence_ids": [
+            "DEMO_003",
+            "DEMO_004",
+            "DEMO_005"
+          ],
+          "signal_type": "semantic_similarity",
+          "cited_numeric_values": [
+            0.8103,
+            0.8103,
+            0.7466
+          ]
+        }
+      ],
+      "limitations": [
+        "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+        "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+        "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+      ],
+      "provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    },
+    {
+      "review_id": "DEMO_003",
+      "summary": "The review exhibits highly positive sentiment and contains promotional language. It shows high semantic similarity to multiple other reviews, including an exact duplicate, which warrants further inspection regarding the authenticity of the feedback.",
+      "risk_factors": [
+        {
+          "description": "The review contains promotional language such as 'highly recommended', 'excellent product', and 'must buy', which may indicate non-organic content.",
+          "evidence_ids": [
+            "DEMO_003"
+          ],
+          "signal_type": "promotional_language",
+          "cited_numeric_values": []
+        },
+        {
+          "description": "The review is an exact duplicate of review DEMO_004 and shows high semantic similarity to reviews DEMO_005 and DEMO_002.",
+          "evidence_ids": [
+            "DEMO_004",
+            "DEMO_005",
+            "DEMO_002"
+          ],
+          "signal_type": "semantic_similarity",
+          "cited_numeric_values": [
+            1.0,
+            0.8682,
+            0.8103
+          ]
+        }
+      ],
+      "limitations": [
+        "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+        "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+        "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+      ],
+      "provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    },
+    {
+      "review_id": "DEMO_004",
+      "summary": "The review DEMO_004 exhibits highly positive sentiment and contains promotional language. While the Phase 1 fraud classifier predicts the review as truthful with a score of 0.4851, the presence of exact duplicates and high semantic similarity to other reviews warrants further inspection. The review's content is consistent with its 5-star rating.",
+      "risk_factors": [
+        {
+          "description": "The review is an exact duplicate of review DEMO_003, suggesting potential coordinated or repetitive posting behavior.",
+          "evidence_ids": [
+            "DEMO_003"
+          ],
+          "signal_type": "semantic_similarity",
+          "cited_numeric_values": []
+        },
+        {
+          "description": "The review contains promotional language such as 'highly recommended', 'excellent product', and 'must buy', which may indicate non-organic content.",
+          "evidence_ids": [
+            "DEMO_004"
+          ],
+          "signal_type": "promotional_language",
+          "cited_numeric_values": []
+        },
+        {
+          "description": "High semantic similarity detected with reviews DEMO_005 and DEMO_002, indicating potential paraphrasing or template-based review generation.",
+          "evidence_ids": [
+            "DEMO_005",
+            "DEMO_002"
+          ],
+          "signal_type": "semantic_similarity",
+          "cited_numeric_values": [
+            0.8682,
+            0.8103
+          ]
+        }
+      ],
+      "limitations": [
+        "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+        "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+        "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+      ],
+      "provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    },
+    {
+      "review_id": "DEMO_005",
+      "summary": "The review DEMO_005 exhibits highly positive sentiment and is flagged by the Phase 1 classifier as potentially deceptive with a score of 0.512. The text shows high semantic similarity to other reviews (DEMO_003, DEMO_004), suggesting potential paraphrasing patterns. While the rating is consistent with the sentiment, the overall risk assessment requires further verification due to the exploratory nature of the current model.",
+      "risk_factors": [
+        {
+          "description": "The review was classified as deceptive by the Phase 1 model with a score of 0.512.",
+          "evidence_ids": [
+            "DEMO_005"
+          ],
+          "signal_type": "phase1_tfidf_logreg",
+          "cited_numeric_values": [
+            0.512
+          ]
+        },
+        {
+          "description": "High semantic similarity detected between this review and others, indicating potential paraphrasing.",
+          "evidence_ids": [
+            "DEMO_003",
+            "DEMO_004"
+          ],
+          "signal_type": "semantic_similarity",
+          "cited_numeric_values": [
+            0.8682
+          ]
+        }
+      ],
+      "limitations": [
+        "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+        "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+        "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+      ],
+      "provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    },
+    {
+      "review_id": "DEMO_006",
+      "summary": "The review for the espresso maker exhibits a significant discrepancy between its highly positive sentiment and the low 1-star rating provided. While the text contains specific product details regarding delivery and build quality, the rating inconsistency warrants further inspection.",
+      "risk_factors": [
+        {
+          "description": "A significant mismatch exists between the positive sentiment expressed in the text and the low 1-star rating assigned to the product.",
+          "evidence_ids": [
+            "DEMO_006"
+          ],
+          "signal_type": "rating_consistency",
+          "cited_numeric_values": [
+            1.0,
+            0.9848
+          ]
+        }
+      ],
+      "limitations": [
+        "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+        "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+        "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+      ],
+      "provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    },
+    {
+      "review_id": "DEMO_007",
+      "summary": "The review for DEMO_007 exhibits a significant discrepancy between the negative sentiment expressed regarding product failure and customer service, and the 5-star rating provided. While the Phase 1 fraud classifier assigns a low risk score of 0.4477, the internal inconsistency between the text and the rating warrants further inspection.",
+      "risk_factors": [
+        {
+          "description": "A high rating of 5/5 is inconsistent with the negative sentiment detected in the review text, which describes product failure and poor customer support.",
+          "evidence_ids": [
+            "DEMO_007"
+          ],
+          "signal_type": "rating_consistency",
+          "cited_numeric_values": [
+            5.0
+          ]
+        },
+        {
+          "description": "The review contains specific linguistic markers related to customer service issues, specifically mentioning a refund request.",
+          "evidence_ids": [
+            "DEMO_007"
+          ],
+          "signal_type": "product_specific_details",
+          "cited_numeric_values": []
+        }
+      ],
+      "limitations": [
+        "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+        "Phase 1 classifier probability is uncalibrated and should not be treated as verified trustworthiness.",
+        "Reviewer IDs, timestamps, and purchase history are absent; analysis reflects text and optional rating only."
+      ],
+      "provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    }
+  ],
+  "explanation_verifications": [
+    {
+      "is_verified": true,
+      "target_review_id": "DEMO_001",
+      "cited_review_ids": [
+        "DEMO_001"
+      ],
+      "cited_signal_types": [
+        "product_specific_details"
+      ],
+      "errors": [],
+      "warnings": [],
+      "validation_scope_note": "Programmatic verification checks schema compliance, review_id membership, signal types, numeric fidelity against evidence packets, and prohibited metadata/verdict claims. Free-form natural-language semantics cannot be exhaustively verified as hallucination-free.",
+      "verification_attempts": 1,
+      "model_provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    },
+    {
+      "is_verified": true,
+      "target_review_id": "DEMO_002",
+      "cited_review_ids": [
+        "DEMO_002",
+        "DEMO_003",
+        "DEMO_004",
+        "DEMO_005"
+      ],
+      "cited_signal_types": [
+        "excessive_punctuation",
+        "promotional_language",
+        "semantic_similarity"
+      ],
+      "errors": [],
+      "warnings": [],
+      "validation_scope_note": "Programmatic verification checks schema compliance, review_id membership, signal types, numeric fidelity against evidence packets, and prohibited metadata/verdict claims. Free-form natural-language semantics cannot be exhaustively verified as hallucination-free.",
+      "verification_attempts": 1,
+      "model_provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    },
+    {
+      "is_verified": true,
+      "target_review_id": "DEMO_003",
+      "cited_review_ids": [
+        "DEMO_002",
+        "DEMO_003",
+        "DEMO_004",
+        "DEMO_005"
+      ],
+      "cited_signal_types": [
+        "promotional_language",
+        "semantic_similarity"
+      ],
+      "errors": [],
+      "warnings": [],
+      "validation_scope_note": "Programmatic verification checks schema compliance, review_id membership, signal types, numeric fidelity against evidence packets, and prohibited metadata/verdict claims. Free-form natural-language semantics cannot be exhaustively verified as hallucination-free.",
+      "verification_attempts": 1,
+      "model_provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    },
+    {
+      "is_verified": true,
+      "target_review_id": "DEMO_004",
+      "cited_review_ids": [
+        "DEMO_002",
+        "DEMO_003",
+        "DEMO_004",
+        "DEMO_005"
+      ],
+      "cited_signal_types": [
+        "promotional_language",
+        "semantic_similarity"
+      ],
+      "errors": [],
+      "warnings": [],
+      "validation_scope_note": "Programmatic verification checks schema compliance, review_id membership, signal types, numeric fidelity against evidence packets, and prohibited metadata/verdict claims. Free-form natural-language semantics cannot be exhaustively verified as hallucination-free.",
+      "verification_attempts": 1,
+      "model_provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    },
+    {
+      "is_verified": true,
+      "target_review_id": "DEMO_005",
+      "cited_review_ids": [
+        "DEMO_003",
+        "DEMO_004",
+        "DEMO_005"
+      ],
+      "cited_signal_types": [
+        "phase1_tfidf_logreg",
+        "semantic_similarity"
+      ],
+      "errors": [],
+      "warnings": [],
+      "validation_scope_note": "Programmatic verification checks schema compliance, review_id membership, signal types, numeric fidelity against evidence packets, and prohibited metadata/verdict claims. Free-form natural-language semantics cannot be exhaustively verified as hallucination-free.",
+      "verification_attempts": 1,
+      "model_provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    },
+    {
+      "is_verified": true,
+      "target_review_id": "DEMO_006",
+      "cited_review_ids": [
+        "DEMO_006"
+      ],
+      "cited_signal_types": [
+        "rating_consistency"
+      ],
+      "errors": [],
+      "warnings": [],
+      "validation_scope_note": "Programmatic verification checks schema compliance, review_id membership, signal types, numeric fidelity against evidence packets, and prohibited metadata/verdict claims. Free-form natural-language semantics cannot be exhaustively verified as hallucination-free.",
+      "verification_attempts": 1,
+      "model_provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    },
+    {
+      "is_verified": true,
+      "target_review_id": "DEMO_007",
+      "cited_review_ids": [
+        "DEMO_007"
+      ],
+      "cited_signal_types": [
+        "product_specific_details",
+        "rating_consistency"
+      ],
+      "errors": [],
+      "warnings": [],
+      "validation_scope_note": "Programmatic verification checks schema compliance, review_id membership, signal types, numeric fidelity against evidence packets, and prohibited metadata/verdict claims. Free-form natural-language semantics cannot be exhaustively verified as hallucination-free.",
+      "verification_attempts": 1,
+      "model_provenance": {
+        "gemini_model": "gemini-3.1-flash-lite",
+        "cached": true,
+        "phase1_model": "reviewtrust-tfidf-logreg-v1.0.0",
+        "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2"
+      }
+    }
+  ],
+  "product_summary": {
+    "overall_summary": "The provided dataset contains a mix of product reviews for various consumer electronics and appliances. Due to the small sample size and the inclusion of potentially deceptive or mislabeled reviews, it is difficult to draw a definitive conclusion about the quality of any single product.",
+    "strengths": [
+      {
+        "statement": "Reviewers report reliable battery life of 9 hours and clear call audio for the wireless headphones.",
+        "evidence_ids": [
+          "DEMO_001"
+        ]
+      },
+      {
+        "statement": "Reviewers report that the espresso maker produces smooth, rich shots and features a durable stainless steel build.",
+        "evidence_ids": [
+          "DEMO_006"
+        ]
+      }
+    ],
+    "weaknesses": [
+      {
+        "statement": "Reviewers report that the wireless headphone hinge feels stiff out of the box.",
+        "evidence_ids": [
+          "DEMO_001"
+        ]
+      },
+      {
+        "statement": "Reviewers report that the blender motor overheated and emitted a burning plastic smell shortly after purchase.",
+        "evidence_ids": [
+          "DEMO_007"
+        ]
+      },
+      {
+        "statement": "Reviewers report poor customer support responsiveness regarding refund requests.",
+        "evidence_ids": [
+          "DEMO_007"
+        ]
+      }
+    ],
+    "common_aspects": [
+      {
+        "aspect": "Product Quality",
+        "summary": "Opinions on quality are highly polarized, ranging from high praise for build quality in some appliances to reports of mechanical failure in others.",
+        "evidence_ids": [
+          "DEMO_006",
+          "DEMO_007"
+        ]
+      }
+    ],
+    "contradictory_feedback": [
+      {
+        "statement": "There is a discrepancy between the numerical ratings and the sentiment expressed in the text for several reviews, such as high ratings for negative experiences and low ratings for positive experiences.",
+        "evidence_ids": [
+          "DEMO_006",
+          "DEMO_007"
+        ]
+      }
+    ],
+    "limitations": [
+      "The sample size is very small (7 reviews total).",
+      "Several reviews contain generic promotional language and exhibit signs of potential deception.",
+      "There is a significant misalignment between numerical ratings and textual sentiment in multiple entries, complicating the assessment of true product satisfaction."
+    ],
+    "provenance": {
+      "gemini_model": "gemini-3.1-flash-lite",
+      "cached": true,
+      "total_input_reviews": 7,
+      "reviews_summarized": 7,
+      "was_sampled": false
+    }
+  },
+  "product_summary_verification": {
+    "is_verified": true,
+    "permitted_review_ids": [
+      "DEMO_001",
+      "DEMO_002",
+      "DEMO_003",
+      "DEMO_004",
+      "DEMO_005",
+      "DEMO_006",
+      "DEMO_007"
+    ],
+    "cited_review_ids": [
+      "DEMO_001",
+      "DEMO_006",
+      "DEMO_007"
+    ],
+    "errors": [],
+    "validation_scope_note": "Programmatic verification checks schema compliance, review_id membership, signal types, numeric fidelity against evidence packets, and prohibited metadata/verdict claims. Free-form natural-language semantics cannot be exhaustively verified as hallucination-free.",
+    "verification_attempts": 1,
+    "total_input_reviews": 7,
+    "reviews_sent_to_gemini": 7,
+    "was_sampled": false,
+    "gemini_model": "gemini-3.1-flash-lite"
+  },
+  "comparative_summary": {
+    "summary_a_all_reviews": {
+      "overall_summary": "The reviews for these products are highly polarized, ranging from enthusiastic praise for general quality to reports of significant hardware failures and poor customer service.",
+      "strengths": [
+        {
+          "statement": "Reviewers report reliable battery life and clear call audio for the headphones.",
+          "evidence_ids": [
+            "DEMO_001"
+          ]
+        },
+        {
+          "statement": "Reviewers report satisfaction with the stainless steel build and brewing performance of the espresso maker.",
+          "evidence_ids": [
+            "DEMO_006"
+          ]
+        }
+      ],
+      "weaknesses": [
+        {
+          "statement": "Reviewers report stiff plastic hinges on the headphones.",
+          "evidence_ids": [
+            "DEMO_001"
+          ]
+        },
+        {
+          "statement": "Reviewers report motor overheating and burning smells in the blender.",
+          "evidence_ids": [
+            "DEMO_007"
+          ]
+        },
+        {
+          "statement": "Reviewers report unresponsive customer support regarding refund requests.",
+          "evidence_ids": [
+            "DEMO_007"
+          ]
+        }
+      ],
+      "common_aspects": [
+        {
+          "aspect": "Product Quality",
+          "summary": "Opinions are split between generic high praise and specific reports of hardware defects.",
+          "evidence_ids": [
+            "DEMO_002",
+            "DEMO_003",
+            "DEMO_004",
+            "DEMO_005",
+            "DEMO_007"
+          ]
+        }
+      ],
+      "contradictory_feedback": [
+        {
+          "statement": "There is a contradiction between the high ratings given to the blender and the report of it overheating and smelling of burning plastic.",
+          "evidence_ids": [
+            "DEMO_007"
+          ]
+        }
+      ],
+      "limitations": [
+        "The sample size is very small.",
+        "Several reviews contain generic, repetitive praise that lacks specific product details."
+      ]
+    },
+    "summary_b_filtered_reviews": {
+      "overall_summary": "After filtering, the remaining reviews highlight specific functional experiences with headphones, espresso makers, and blenders, while maintaining a mix of positive and negative sentiment.",
+      "strengths": [
+        {
+          "statement": "Reviewers report reliable 9-hour battery life and clear call audio for the headphones.",
+          "evidence_ids": [
+            "DEMO_001"
+          ]
+        },
+        {
+          "statement": "Reviewers report the espresso maker produces smooth, rich shots.",
+          "evidence_ids": [
+            "DEMO_006"
+          ]
+        }
+      ],
+      "weaknesses": [
+        {
+          "statement": "Reviewers report stiff plastic hinges on the headphones.",
+          "evidence_ids": [
+            "DEMO_001"
+          ]
+        },
+        {
+          "statement": "Reviewers report the blender motor overheated and emitted a burning plastic smell.",
+          "evidence_ids": [
+            "DEMO_007"
+          ]
+        },
+        {
+          "statement": "Reviewers report a lack of response from customer support for refund requests.",
+          "evidence_ids": [
+            "DEMO_007"
+          ]
+        }
+      ],
+      "common_aspects": [
+        {
+          "aspect": "Customer Experience",
+          "summary": "Experiences vary from early delivery satisfaction to frustration with unresponsive support.",
+          "evidence_ids": [
+            "DEMO_006",
+            "DEMO_007"
+          ]
+        }
+      ],
+      "contradictory_feedback": [
+        {
+          "statement": "The blender review contains a contradiction where a negative experience (overheating) is associated with a high rating.",
+          "evidence_ids": [
+            "DEMO_007"
+          ]
+        }
+      ],
+      "limitations": [
+        "The sample size is extremely small, limiting the ability to draw broad conclusions."
+      ]
+    },
+    "key_differences": [
+      "The filtered summary removes three reviews that provided generic, repetitive praise, resulting in a more focused set of feedback that highlights specific product performance and service issues."
+    ],
+    "excluded_review_ids": [
+      "DEMO_003",
+      "DEMO_004",
+      "DEMO_005"
+    ],
+    "exclusion_rule_description": "Experimental exclusion of reviews with uncalibrated Phase 1 hotel-model score >= 0.50 or exact textual duplicate matches. This is an unvalidated exploratory filter, not removal of confirmed fake reviews.",
+    "limitations": [
+      "The exclusion rule is experimental and may remove legitimate reviews that happen to share common phrasing.",
+      "The small number of total reviews means that any filtering significantly impacts the perceived sentiment distribution."
+    ],
+    "status": "completed",
+    "excluded_details": [
+      {
+        "review_id": "DEMO_003",
+        "reasons": [
+          "exact_duplicate_match_detected"
+        ]
+      },
+      {
+        "review_id": "DEMO_004",
+        "reasons": [
+          "exact_duplicate_match_detected"
+        ]
+      },
+      {
+        "review_id": "DEMO_005",
+        "reasons": [
+          "uncalibrated_phase1_score (0.5120) >= 0.50 (experimental threshold)"
+        ]
+      }
+    ],
+    "provenance": {
+      "gemini_model": "gemini-3.1-flash-lite",
+      "cached": true,
+      "total_reviews_a": 7,
+      "filtered_reviews_b": 4
+    }
+  },
+  "comparative_summary_verification": {
+    "is_verified": true,
+    "summary_a_verification": {
+      "is_verified": true,
+      "permitted_review_ids": [
+        "DEMO_001",
+        "DEMO_002",
+        "DEMO_003",
+        "DEMO_004",
+        "DEMO_005",
+        "DEMO_006",
+        "DEMO_007"
+      ],
+      "cited_review_ids": [
+        "DEMO_001",
+        "DEMO_002",
+        "DEMO_003",
+        "DEMO_004",
+        "DEMO_005",
+        "DEMO_006",
+        "DEMO_007"
+      ],
+      "errors": [],
+      "validation_scope_note": "Programmatic verification checks schema compliance, review_id membership, signal types, numeric fidelity against evidence packets, and prohibited metadata/verdict claims. Free-form natural-language semantics cannot be exhaustively verified as hallucination-free."
+    },
+    "summary_b_verification": {
+      "is_verified": true,
+      "permitted_review_ids": [
+        "DEMO_001",
+        "DEMO_002",
+        "DEMO_006",
+        "DEMO_007"
+      ],
+      "cited_review_ids": [
+        "DEMO_001",
+        "DEMO_006",
+        "DEMO_007"
+      ],
+      "errors": [],
+      "validation_scope_note": "Programmatic verification checks schema compliance, review_id membership, signal types, numeric fidelity against evidence packets, and prohibited metadata/verdict claims. Free-form natural-language semantics cannot be exhaustively verified as hallucination-free."
+    },
+    "errors": [],
+    "validation_scope_note": "Programmatic verification checks schema compliance, review_id membership, signal types, numeric fidelity against evidence packets, and prohibited metadata/verdict claims. Free-form natural-language semantics cannot be exhaustively verified as hallucination-free.",
+    "verification_attempts": 1,
+    "gemini_model": "gemini-3.1-flash-lite"
+  },
+  "models": {
+    "fraud_classifier": "reviewtrust-tfidf-logreg-v1.0.0",
+    "fraud_classifier_version": "1.0.0-phase1-baseline",
+    "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "gemini_model": "gemini-3.1-flash-lite"
+  },
+  "usage": {
+    "requests_made": 0,
+    "cache_hits": 9,
+    "retries_executed": 0,
+    "total_prompt_tokens": 0,
+    "total_output_tokens": 0,
+    "total_tokens": 0,
+    "errors": []
+  },
+  "errors": [],
+  "warnings": [
+    "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators."
+  ],
+  "domain_shift_warning": "This classifier was trained on hotel-review data (Ott Deceptive Opinion Spam Corpus v1.4). Its performance on this product category has not been independently validated. Predictions should be treated as exploratory risk indicators.",
+  "total_pipeline_ms": 5691.33
+}

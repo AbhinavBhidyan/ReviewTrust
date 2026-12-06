@@ -1,0 +1,233 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "device": "cpu",
+  "total_reviews": 7,
+  "min_similarity_threshold": 0.7,
+  "disclaimer": "Provisional display bands only; not validated fraud-detection thresholds. High semantic similarity does not prove coordinated fraud.",
+  "pairs": [
+    {
+      "review_id_a": "DEMO_003",
+      "review_id_b": "DEMO_004",
+      "similarity": 1.0,
+      "similarity_percent": 100.0,
+      "category": "very_high",
+      "is_exact_duplicate": true,
+      "is_potential_paraphrase": false,
+      "snippet_a": "Excellent product, amazing quality, must buy, highly recommended!",
+      "snippet_b": "Excellent product, amazing quality, must buy, highly recommended!"
+    },
+    {
+      "review_id_a": "DEMO_003",
+      "review_id_b": "DEMO_005",
+      "similarity": 0.8682,
+      "similarity_percent": 86.82,
+      "category": "high",
+      "is_exact_duplicate": false,
+      "is_potential_paraphrase": true,
+      "snippet_a": "Excellent product, amazing quality, must buy, highly recommended!",
+      "snippet_b": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+    },
+    {
+      "review_id_a": "DEMO_004",
+      "review_id_b": "DEMO_005",
+      "similarity": 0.8682,
+      "similarity_percent": 86.82,
+      "category": "high",
+      "is_exact_duplicate": false,
+      "is_potential_paraphrase": true,
+      "snippet_a": "Excellent product, amazing quality, must buy, highly recommended!",
+      "snippet_b": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+    },
+    {
+      "review_id_a": "DEMO_002",
+      "review_id_b": "DEMO_003",
+      "similarity": 0.8103,
+      "similarity_percent": 81.03,
+      "category": "moderate",
+      "is_exact_duplicate": false,
+      "is_potential_paraphrase": false,
+      "snippet_a": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!",
+      "snippet_b": "Excellent product, amazing quality, must buy, highly recommended!"
+    },
+    {
+      "review_id_a": "DEMO_002",
+      "review_id_b": "DEMO_004",
+      "similarity": 0.8103,
+      "similarity_percent": 81.03,
+      "category": "moderate",
+      "is_exact_duplicate": false,
+      "is_potential_paraphrase": false,
+      "snippet_a": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!",
+      "snippet_b": "Excellent product, amazing quality, must buy, highly recommended!"
+    },
+    {
+      "review_id_a": "DEMO_002",
+      "review_id_b": "DEMO_005",
+      "similarity": 0.7466,
+      "similarity_percent": 74.66,
+      "category": "moderate",
+      "is_exact_duplicate": false,
+      "is_potential_paraphrase": false,
+      "snippet_a": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!",
+      "snippet_b": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+    }
+  ],
+  "exact_duplicates": [
+    {
+      "review_id_a": "DEMO_003",
+      "review_id_b": "DEMO_004",
+      "similarity": 1.0,
+      "similarity_percent": 100.0,
+      "category": "very_high",
+      "is_exact_duplicate": true,
+      "is_potential_paraphrase": false,
+      "snippet_a": "Excellent product, amazing quality, must buy, highly recommended!",
+      "snippet_b": "Excellent product, amazing quality, must buy, highly recommended!"
+    }
+  ],
+  "potential_paraphrases": [
+    {
+      "review_id_a": "DEMO_003",
+      "review_id_b": "DEMO_005",
+      "similarity": 0.8682,
+      "similarity_percent": 86.82,
+      "category": "high",
+      "is_exact_duplicate": false,
+      "is_potential_paraphrase": true,
+      "snippet_a": "Excellent product, amazing quality, must buy, highly recommended!",
+      "snippet_b": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+    },
+    {
+      "review_id_a": "DEMO_004",
+      "review_id_b": "DEMO_005",
+      "similarity": 0.8682,
+      "similarity_percent": 86.82,
+      "category": "high",
+      "is_exact_duplicate": false,
+      "is_potential_paraphrase": true,
+      "snippet_a": "Excellent product, amazing quality, must buy, highly recommended!",
+      "snippet_b": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+    }
+  ],
+  "per_review_matches": {
+    "DEMO_001": [],
+    "DEMO_002": [
+      {
+        "review_id": "DEMO_003",
+        "similarity": 0.8103,
+        "similarity_percent": 81.03,
+        "category": "moderate",
+        "is_exact_duplicate": false,
+        "is_potential_paraphrase": false,
+        "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+      },
+      {
+        "review_id": "DEMO_004",
+        "similarity": 0.8103,
+        "similarity_percent": 81.03,
+        "category": "moderate",
+        "is_exact_duplicate": false,
+        "is_potential_paraphrase": false,
+        "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+      },
+      {
+        "review_id": "DEMO_005",
+        "similarity": 0.7466,
+        "similarity_percent": 74.66,
+        "category": "moderate",
+        "is_exact_duplicate": false,
+        "is_potential_paraphrase": false,
+        "matching_snippet": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+      }
+    ],
+    "DEMO_003": [
+      {
+        "review_id": "DEMO_004",
+        "similarity": 1.0,
+        "similarity_percent": 100.0,
+        "category": "very_high",
+        "is_exact_duplicate": true,
+        "is_potential_paraphrase": false,
+        "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+      },
+      {
+        "review_id": "DEMO_005",
+        "similarity": 0.8682,
+        "similarity_percent": 86.82,
+        "category": "high",
+        "is_exact_duplicate": false,
+        "is_potential_paraphrase": true,
+        "matching_snippet": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+      },
+      {
+        "review_id": "DEMO_002",
+        "similarity": 0.8103,
+        "similarity_percent": 81.03,
+        "category": "moderate",
+        "is_exact_duplicate": false,
+        "is_potential_paraphrase": false,
+        "matching_snippet": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!"
+      }
+    ],
+    "DEMO_004": [
+      {
+        "review_id": "DEMO_003",
+        "similarity": 1.0,
+        "similarity_percent": 100.0,
+        "category": "very_high",
+        "is_exact_duplicate": true,
+        "is_potential_paraphrase": false,
+        "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+      },
+      {
+        "review_id": "DEMO_005",
+        "similarity": 0.8682,
+        "similarity_percent": 86.82,
+        "category": "high",
+        "is_exact_duplicate": false,
+        "is_potential_paraphrase": true,
+        "matching_snippet": "Superb product, wonderful quality, definitely buy it, strongly recommended!"
+      },
+      {
+        "review_id": "DEMO_002",
+        "similarity": 0.8103,
+        "similarity_percent": 81.03,
+        "category": "moderate",
+        "is_exact_duplicate": false,
+        "is_potential_paraphrase": false,
+        "matching_snippet": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!"
+      }
+    ],
+    "DEMO_005": [
+      {
+        "review_id": "DEMO_003",
+        "similarity": 0.8682,
+        "similarity_percent": 86.82,
+        "category": "high",
+        "is_exact_duplicate": false,
+        "is_potential_paraphrase": true,
+        "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+      },
+      {
+        "review_id": "DEMO_004",
+        "similarity": 0.8682,
+        "similarity_percent": 86.82,
+        "category": "high",
+        "is_exact_duplicate": false,
+        "is_potential_paraphrase": true,
+        "matching_snippet": "Excellent product, amazing quality, must buy, highly recommended!"
+      },
+      {
+        "review_id": "DEMO_002",
+        "similarity": 0.7466,
+        "similarity_percent": 74.66,
+        "category": "moderate",
+        "is_exact_duplicate": false,
+        "is_potential_paraphrase": false,
+        "matching_snippet": "Amazing product!!! Best product ever!!! Must buy!!! Highly recommended!!!"
+      }
+    ],
+    "DEMO_006": [],
+    "DEMO_007": []
+  }
+}

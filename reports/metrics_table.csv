@@ -1,0 +1,9 @@
+metric,value
+accuracy,0.9034
+precision_deceptive,0.9008
+recall_deceptive,0.9083
+f1_deceptive,0.9046
+macro_f1,0.9033
+weighted_f1,0.9034
+roc_auc,0.9657
+pr_auc,0.9681

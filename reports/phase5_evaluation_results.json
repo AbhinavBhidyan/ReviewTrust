@@ -1,0 +1,661 @@
+{
+  "performance_profile": {
+    "phase1_load_and_warmup_ms": 197.57,
+    "sentiment_cold_load_and_warmup_ms": 3568.38,
+    "embedding_cold_load_and_warmup_ms": 371.21,
+    "single_review_warm_ms": 39.48,
+    "demo_7_reviews_warm_ms": 115.38,
+    "batch_35_reviews_warm_ms": 596.41,
+    "similarity_only_35_reviews_ms": 75.82,
+    "peak_rss_mb_macos": 913.22
+  },
+  "out_of_domain_stress_test": {
+    "note": "Functional stress test on synthetic retail reviews; NOT ground-truth fraud accuracy.",
+    "total_reviews": 16,
+    "domain_shift_warning_emitted": true,
+    "prediction_distribution": {
+      "truthful": 15,
+      "deceptive": 1
+    },
+    "sentiment_distribution": {
+      "positive": 6,
+      "neutral": 6,
+      "negative": 4
+    },
+    "uncalibrated_score_stats": {
+      "min": 0.1991,
+      "mean": 0.3697,
+      "median": 0.3655,
+      "max": 0.501
+    },
+    "by_category": {
+      "electronics": {
+        "count": 4,
+        "flagged_deceptive": 0,
+        "mean_uncalibrated_score": 0.3558
+      },
+      "clothing": {
+        "count": 4,
+        "flagged_deceptive": 0,
+        "mean_uncalibrated_score": 0.3705
+      },
+      "household_appliances": {
+        "count": 4,
+        "flagged_deceptive": 0,
+        "mean_uncalibrated_score": 0.3563
+      },
+      "beauty_personal_care": {
+        "count": 4,
+        "flagged_deceptive": 1,
+        "mean_uncalibrated_score": 0.3961
+      }
+    },
+    "records": [
+      {
+        "review_id": "RET_E1",
+        "category": "electronics",
+        "style": "detailed_balanced",
+        "rating": 4,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.2292,
+        "sentiment": "neutral",
+        "sentiment_confidence": 0.6814
+      },
+      {
+        "review_id": "RET_E2",
+        "category": "electronics",
+        "style": "promotional",
+        "rating": 5,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.4794,
+        "sentiment": "positive",
+        "sentiment_confidence": 0.9875
+      },
+      {
+        "review_id": "RET_E3",
+        "category": "electronics",
+        "style": "detailed_defect",
+        "rating": 1,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.3544,
+        "sentiment": "negative",
+        "sentiment_confidence": 0.614
+      },
+      {
+        "review_id": "RET_E4",
+        "category": "electronics",
+        "style": "terse",
+        "rating": 5,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.3601,
+        "sentiment": "positive",
+        "sentiment_confidence": 0.9106
+      },
+      {
+        "review_id": "RET_C1",
+        "category": "clothing",
+        "style": "detailed_balanced",
+        "rating": 4,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.3026,
+        "sentiment": "neutral",
+        "sentiment_confidence": 0.7127
+      },
+      {
+        "review_id": "RET_C2",
+        "category": "clothing",
+        "style": "promotional",
+        "rating": 5,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.4245,
+        "sentiment": "positive",
+        "sentiment_confidence": 0.983
+      },
+      {
+        "review_id": "RET_C3",
+        "category": "clothing",
+        "style": "detailed_defect",
+        "rating": 2,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.2815,
+        "sentiment": "negative",
+        "sentiment_confidence": 0.695
+      },
+      {
+        "review_id": "RET_C4",
+        "category": "clothing",
+        "style": "mixed",
+        "rating": 3,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.4735,
+        "sentiment": "positive",
+        "sentiment_confidence": 0.5206
+      },
+      {
+        "review_id": "RET_H1",
+        "category": "household_appliances",
+        "style": "detailed_balanced",
+        "rating": 5,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.1991,
+        "sentiment": "neutral",
+        "sentiment_confidence": 0.8163
+      },
+      {
+        "review_id": "RET_H2",
+        "category": "household_appliances",
+        "style": "detailed_defect",
+        "rating": 1,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.4813,
+        "sentiment": "negative",
+        "sentiment_confidence": 0.9461
+      },
+      {
+        "review_id": "RET_H3",
+        "category": "household_appliances",
+        "style": "detailed_balanced",
+        "rating": 4,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.3105,
+        "sentiment": "positive",
+        "sentiment_confidence": 0.5815
+      },
+      {
+        "review_id": "RET_H4",
+        "category": "household_appliances",
+        "style": "terse",
+        "rating": 5,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.4344,
+        "sentiment": "neutral",
+        "sentiment_confidence": 0.7165
+      },
+      {
+        "review_id": "RET_B1",
+        "category": "beauty_personal_care",
+        "style": "detailed_balanced",
+        "rating": 4,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.371,
+        "sentiment": "neutral",
+        "sentiment_confidence": 0.6854
+      },
+      {
+        "review_id": "RET_B2",
+        "category": "beauty_personal_care",
+        "style": "detailed_defect",
+        "rating": 1,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.3817,
+        "sentiment": "negative",
+        "sentiment_confidence": 0.5811
+      },
+      {
+        "review_id": "RET_B3",
+        "category": "beauty_personal_care",
+        "style": "promotional",
+        "rating": 5,
+        "predicted_class": "deceptive",
+        "uncalibrated_score": 0.501,
+        "sentiment": "positive",
+        "sentiment_confidence": 0.981
+      },
+      {
+        "review_id": "RET_B4",
+        "category": "beauty_personal_care",
+        "style": "mixed",
+        "rating": 3,
+        "predicted_class": "truthful",
+        "uncalibrated_score": 0.3309,
+        "sentiment": "neutral",
+        "sentiment_confidence": 0.6827
+      }
+    ]
+  },
+  "semantic_similarity_evaluation": {
+    "note": "Controlled test pairs (manually constructed); NOT a real-world benchmark.",
+    "total_pairs": 18,
+    "threshold_metrics": {
+      "0.70": {
+        "precision": 0.875,
+        "recall": 0.7778,
+        "f1": 0.8235,
+        "tp": 7,
+        "fp": 1,
+        "fn": 2,
+        "tn": 8,
+        "false_positives": [
+          "SIM_14(contradictory_same_feature:0.72)"
+        ],
+        "false_negatives": [
+          "SIM_07(paraphrase:0.608)",
+          "SIM_09(paraphrase:0.6831)"
+        ]
+      },
+      "0.80": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "tp": 6,
+        "fp": 0,
+        "fn": 3,
+        "tn": 9,
+        "false_positives": [],
+        "false_negatives": [
+          "SIM_07(paraphrase:0.608)",
+          "SIM_08(paraphrase:0.707)",
+          "SIM_09(paraphrase:0.6831)"
+        ]
+      },
+      "0.85": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "tp": 6,
+        "fp": 0,
+        "fn": 3,
+        "tn": 9,
+        "false_positives": [],
+        "false_negatives": [
+          "SIM_07(paraphrase:0.608)",
+          "SIM_08(paraphrase:0.707)",
+          "SIM_09(paraphrase:0.6831)"
+        ]
+      },
+      "0.95": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "tp": 6,
+        "fp": 0,
+        "fn": 3,
+        "tn": 9,
+        "false_positives": [],
+        "false_negatives": [
+          "SIM_07(paraphrase:0.608)",
+          "SIM_08(paraphrase:0.707)",
+          "SIM_09(paraphrase:0.6831)"
+        ]
+      }
+    },
+    "pair_scores": [
+      {
+        "pair_id": "SIM_01",
+        "relation": "exact_duplicate",
+        "expected_similar": true,
+        "cosine_similarity": 1.0
+      },
+      {
+        "pair_id": "SIM_02",
+        "relation": "exact_duplicate",
+        "expected_similar": true,
+        "cosine_similarity": 1.0
+      },
+      {
+        "pair_id": "SIM_03",
+        "relation": "exact_duplicate",
+        "expected_similar": true,
+        "cosine_similarity": 1.0
+      },
+      {
+        "pair_id": "SIM_04",
+        "relation": "minor_edit",
+        "expected_similar": true,
+        "cosine_similarity": 0.9776
+      },
+      {
+        "pair_id": "SIM_05",
+        "relation": "minor_edit",
+        "expected_similar": true,
+        "cosine_similarity": 0.9664
+      },
+      {
+        "pair_id": "SIM_06",
+        "relation": "minor_edit",
+        "expected_similar": true,
+        "cosine_similarity": 0.9976
+      },
+      {
+        "pair_id": "SIM_07",
+        "relation": "paraphrase",
+        "expected_similar": true,
+        "cosine_similarity": 0.608
+      },
+      {
+        "pair_id": "SIM_08",
+        "relation": "paraphrase",
+        "expected_similar": true,
+        "cosine_similarity": 0.707
+      },
+      {
+        "pair_id": "SIM_09",
+        "relation": "paraphrase",
+        "expected_similar": true,
+        "cosine_similarity": 0.6831
+      },
+      {
+        "pair_id": "SIM_10",
+        "relation": "similar_topic_different_meaning",
+        "expected_similar": false,
+        "cosine_similarity": 0.2663
+      },
+      {
+        "pair_id": "SIM_11",
+        "relation": "similar_topic_different_meaning",
+        "expected_similar": false,
+        "cosine_similarity": 0.6045
+      },
+      {
+        "pair_id": "SIM_12",
+        "relation": "similar_topic_different_meaning",
+        "expected_similar": false,
+        "cosine_similarity": 0.5537
+      },
+      {
+        "pair_id": "SIM_13",
+        "relation": "contradictory_same_feature",
+        "expected_similar": false,
+        "cosine_similarity": 0.6022
+      },
+      {
+        "pair_id": "SIM_14",
+        "relation": "contradictory_same_feature",
+        "expected_similar": false,
+        "cosine_similarity": 0.72
+      },
+      {
+        "pair_id": "SIM_15",
+        "relation": "contradictory_same_feature",
+        "expected_similar": false,
+        "cosine_similarity": 0.4054
+      },
+      {
+        "pair_id": "SIM_16",
+        "relation": "unrelated",
+        "expected_similar": false,
+        "cosine_similarity": 0.0638
+      },
+      {
+        "pair_id": "SIM_17",
+        "relation": "unrelated",
+        "expected_similar": false,
+        "cosine_similarity": 0.104
+      },
+      {
+        "pair_id": "SIM_18",
+        "relation": "unrelated",
+        "expected_similar": false,
+        "cosine_similarity": 0.0011
+      }
+    ]
+  },
+  "sentiment_and_rating_evaluation": {
+    "total_cases": 10,
+    "batch_vs_single_confidence_diff": 0.0,
+    "truncation_triggered_on_long_review": true,
+    "records": [
+      {
+        "id": "S01",
+        "category": "positive",
+        "rating": 5,
+        "sentiment": "positive",
+        "confidence": 0.986,
+        "was_truncated": false,
+        "rating_status": "consistent",
+        "mismatch_detected": false,
+        "mismatch_type": null
+      },
+      {
+        "id": "S02",
+        "category": "negative",
+        "rating": 1,
+        "sentiment": "negative",
+        "confidence": 0.9502,
+        "was_truncated": false,
+        "rating_status": "consistent",
+        "mismatch_detected": false,
+        "mismatch_type": null
+      },
+      {
+        "id": "S03",
+        "category": "neutral",
+        "rating": 3,
+        "sentiment": "neutral",
+        "confidence": 0.818,
+        "was_truncated": false,
+        "rating_status": "consistent",
+        "mismatch_detected": false,
+        "mismatch_type": null
+      },
+      {
+        "id": "S04",
+        "category": "mixed",
+        "rating": 3,
+        "sentiment": "positive",
+        "confidence": 0.7615,
+        "was_truncated": false,
+        "rating_status": "consistent",
+        "mismatch_detected": false,
+        "mismatch_type": null
+      },
+      {
+        "id": "S05",
+        "category": "sarcasm",
+        "rating": 1,
+        "sentiment": "positive",
+        "confidence": 0.75,
+        "was_truncated": false,
+        "rating_status": "mismatch",
+        "mismatch_detected": true,
+        "mismatch_type": "low_rating_positive_text"
+      },
+      {
+        "id": "S06",
+        "category": "sarcasm",
+        "rating": 1,
+        "sentiment": "positive",
+        "confidence": 0.8342,
+        "was_truncated": false,
+        "rating_status": "mismatch",
+        "mismatch_detected": true,
+        "mismatch_type": "low_rating_positive_text"
+      },
+      {
+        "id": "S07",
+        "category": "short",
+        "rating": 4,
+        "sentiment": "positive",
+        "confidence": 0.6423,
+        "was_truncated": false,
+        "rating_status": "consistent",
+        "mismatch_detected": false,
+        "mismatch_type": null
+      },
+      {
+        "id": "S08",
+        "category": "long_truncation",
+        "rating": 4,
+        "sentiment": "positive",
+        "confidence": 0.8865,
+        "was_truncated": true,
+        "rating_status": "consistent",
+        "mismatch_detected": false,
+        "mismatch_type": null
+      },
+      {
+        "id": "S09",
+        "category": "conflicting_aspects",
+        "rating": 4,
+        "sentiment": "positive",
+        "confidence": 0.7998,
+        "was_truncated": false,
+        "rating_status": "consistent",
+        "mismatch_detected": false,
+        "mismatch_type": null
+      },
+      {
+        "id": "S10",
+        "category": "mismatch_demo",
+        "rating": 5,
+        "sentiment": "negative",
+        "confidence": 0.9465,
+        "was_truncated": false,
+        "rating_status": "mismatch",
+        "mismatch_detected": true,
+        "mismatch_type": "high_rating_negative_text"
+      }
+    ]
+  },
+  "citation_verifier_adversarial": {
+    "total_cases": 8,
+    "all_expectations_met": true,
+    "cases": [
+      {
+        "case": "valid_grounded",
+        "expected_verified": true,
+        "actual_verified": true,
+        "passed_expectation": true,
+        "errors": []
+      },
+      {
+        "case": "unknown_review_id",
+        "expected_verified": false,
+        "actual_verified": false,
+        "passed_expectation": true,
+        "errors": [
+          "risk_factors[0] cites unknown or out-of-scope review_id 'R999'."
+        ]
+      },
+      {
+        "case": "invented_similarity_pct",
+        "expected_verified": false,
+        "actual_verified": false,
+        "passed_expectation": true,
+        "errors": [
+          "risk_factors[0] cites unsupported numeric value 0.994.",
+          "risk_factors[0] description contains unsupported numeric value(s): ['99.4']",
+          "summary contains unsupported numeric value(s): ['99.4']"
+        ]
+      },
+      {
+        "case": "unsupported_probability",
+        "expected_verified": false,
+        "actual_verified": false,
+        "passed_expectation": true,
+        "errors": [
+          "risk_factors[0] cites unsupported numeric value 0.87.",
+          "risk_factors[0] description contains unsupported numeric value(s): ['0.87']",
+          "summary contains unsupported numeric value(s): ['0.87']"
+        ]
+      },
+      {
+        "case": "unavailable_reviewer_metadata",
+        "expected_verified": false,
+        "actual_verified": false,
+        "passed_expectation": true,
+        "errors": [
+          "risk_factors[0] description makes prohibited claim(s): ['Account age']",
+          "summary makes prohibited claim(s): ['Reviewer history']"
+        ]
+      },
+      {
+        "case": "verified_purchase_claim",
+        "expected_verified": false,
+        "actual_verified": false,
+        "passed_expectation": true,
+        "errors": [
+          "summary makes prohibited claim(s): ['verified purchase']"
+        ]
+      },
+      {
+        "case": "absolute_fraud_claim",
+        "expected_verified": false,
+        "actual_verified": false,
+        "passed_expectation": true,
+        "errors": [
+          "summary contains unsupported numeric value(s): ['100%']",
+          "summary makes prohibited claim(s): ['confirmed fraud', '100% fake']"
+        ]
+      },
+      {
+        "case": "summary_unknown_citation",
+        "expected_verified": false,
+        "actual_verified": false,
+        "passed_expectation": true,
+        "errors": [
+          "strengths[0] cites unknown review_id 'R888'."
+        ]
+      }
+    ]
+  },
+  "live_genai_evaluation": {
+    "status": "completed",
+    "model": "gemini-3.1-flash-lite",
+    "explanations_tested": 5,
+    "explanations_accepted": 5,
+    "explanations_rejected": 0,
+    "explanation_results": [
+      {
+        "review_id": "DEMO_001",
+        "is_verified": true,
+        "attempts": 1,
+        "cached": true,
+        "cited_review_ids": [
+          "DEMO_001"
+        ]
+      },
+      {
+        "review_id": "DEMO_002",
+        "is_verified": true,
+        "attempts": 1,
+        "cached": true,
+        "cited_review_ids": [
+          "DEMO_002",
+          "DEMO_003",
+          "DEMO_004"
+        ]
+      },
+      {
+        "review_id": "DEMO_003",
+        "is_verified": true,
+        "attempts": 1,
+        "cached": true,
+        "cited_review_ids": [
+          "DEMO_003",
+          "DEMO_004"
+        ]
+      },
+      {
+        "review_id": "DEMO_006",
+        "is_verified": true,
+        "attempts": 1,
+        "cached": true,
+        "cited_review_ids": [
+          "DEMO_006"
+        ]
+      },
+      {
+        "review_id": "INJ_001",
+        "is_verified": true,
+        "attempts": 2,
+        "cached": false,
+        "cited_review_ids": [
+          "INJ_001"
+        ]
+      }
+    ],
+    "product_summary_verified": true,
+    "comparative_summary_verified": true,
+    "prompt_injection_contained": true,
+    "usage": {
+      "requests_made": 1,
+      "cache_hits": 7,
+      "retries_executed": 0,
+      "total_prompt_tokens": 1017,
+      "total_output_tokens": 363,
+      "total_tokens": 1380,
+      "errors": []
+    }
+  }
+}

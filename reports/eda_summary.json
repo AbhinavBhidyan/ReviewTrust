@@ -1,0 +1,74 @@
+{
+  "raw_records": 1600,
+  "removed_invalid_records": 0,
+  "records_with_duplicates_retained": 1600,
+  "clean_deduplicated_records": 1596,
+  "exact_duplicates_detected": 4,
+  "normalized_duplicates_detected": 4,
+  "near_duplicate_pairs_ge_085": [],
+  "raw_missing_values": {
+    "review_id": 0,
+    "review_text": 0,
+    "label": 0,
+    "label_name": 0,
+    "polarity": 0,
+    "hotel_id": 0,
+    "original_fold": 0,
+    "source_platform": 0,
+    "source_dir": 0,
+    "source_path": 0
+  },
+  "clean_missing_values": {
+    "review_id": 0,
+    "review_text": 0,
+    "label": 0,
+    "label_name": 0,
+    "polarity": 0,
+    "hotel_id": 0,
+    "original_fold": 0,
+    "source_platform": 0,
+    "source_dir": 0,
+    "source_path": 0,
+    "cleaned_text": 0,
+    "char_length": 0,
+    "word_count": 0,
+    "exclamation_count": 0,
+    "normalized_key": 0,
+    "is_exact_duplicate": 0,
+    "is_normalized_duplicate": 0
+  },
+  "class_distribution_clean": {
+    "deceptive": 800,
+    "truthful": 796
+  },
+  "class_distribution_with_dupes": {
+    "deceptive": 800,
+    "truthful": 800
+  },
+  "length_statistics": {
+    "overall": {
+      "word_count_min": 25,
+      "word_count_median": 127.5,
+      "word_count_mean": 148.72,
+      "word_count_max": 784,
+      "char_length_min": 149,
+      "char_length_median": 698.0,
+      "char_length_mean": 804.72,
+      "char_length_max": 4158
+    },
+    "by_class": {
+      "deceptive": {
+        "count": 800,
+        "word_count_mean": 146.64,
+        "word_count_median": 125.0,
+        "char_length_mean": 790.6
+      },
+      "truthful": {
+        "count": 796,
+        "word_count_mean": 150.81,
+        "word_count_median": 130.0,
+        "char_length_mean": 818.91
+      }
+    }
+  }
+}

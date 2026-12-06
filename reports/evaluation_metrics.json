@@ -1,0 +1,46 @@
+{
+  "model_id": "reviewtrust-tfidf-logreg-v1.0.0",
+  "model_version": "1.0.0-phase1-baseline",
+  "selected_candidate": "word_1_2_char_3_5_c1",
+  "positive_class_definition": {
+    "label": 1,
+    "name": "deceptive",
+    "interpretation": "In Ott Deceptive Opinion Spam Corpus v1.4, label=1 ('deceptive') denotes crowdsourced MTurk hotel reviews written under simulated deceptive instructions, not verified real-world commercial fraud."
+  },
+  "test_samples": 238,
+  "test_class_distribution": {
+    "truthful": 118,
+    "deceptive": 120
+  },
+  "metrics": {
+    "accuracy": 0.9034,
+    "precision_deceptive": 0.9008,
+    "recall_deceptive": 0.9083,
+    "f1_deceptive": 0.9046,
+    "macro_f1": 0.9033,
+    "weighted_f1": 0.9034,
+    "roc_auc": 0.9657,
+    "pr_auc": 0.9681
+  },
+  "confusion_matrix": {
+    "labels": [
+      "truthful (0)",
+      "deceptive (1)"
+    ],
+    "matrix": [
+      [
+        106,
+        12
+      ],
+      [
+        11,
+        109
+      ]
+    ],
+    "tn": 106,
+    "fp": 12,
+    "fn": 11,
+    "tp": 109
+  },
+  "calibration_status": "uncalibrated_logistic_regression_probability"
+}
